@@ -84,3 +84,6 @@ Nach Teil A entscheide ich, wie weit ich gehe.
 - Ein Branch und ein Review pro Schritt, kein Commit ohne meine Entscheidung (siehe `REVIEW-TRAINING.md`).
 - Architekturentscheidungen als kurze Begründung in `LERNSTAND.md` festhalten.
 - Behaupte nichts als funktionierend, was nicht ausgeführt und belegt wurde.
+
+## Schritt-Status
+- Noch kein Schritt begonnen. Die Schritt-Prompts in `docs/prompts/` fehlen noch.
