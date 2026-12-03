@@ -3,6 +3,15 @@
 Jedes Modul folgt dem Ablauf aus `CLAUDE.md`: Erklärung, Vorhersage, Umsetzung, Bruch-Übung, Rückfrage, Festhalten.
 Jedes Modul ist erst fertig, wenn ich die Prüffragen in eigenen Worten beantworten kann.
 
+**Hauptziel:** KI-geschriebenen Code reviewen und professionell mit KI arbeiten. Jedes Modul übt das mit: Vorhersage, Diff lesen, Beweis prüfen, Entscheidung begründen (`REVIEW-TRAINING.md`).
+
+**Drei Etappen** (jede für sich vorzeigbar):
+1. Plattform läuft: Module 1 bis 7 und das Grafana-Dashboard aus Modul 10.
+2. Ausfälle sind sichtbar: Module 8, 10 (Prometheus), 11, 14, 15.
+3. Agent mit Trefferquote: Modul 16, danach der Abschluss.
+
+Gestrichen sind die Module 9, 12 und 13. Die Nummern bleiben, damit Verweise stimmen.
+
 ## Teil A: Grundlagen
 
 ### Modul 0: Container und Docker
@@ -56,7 +65,7 @@ Jedes Modul ist erst fertig, wenn ich die Prüffragen in eigenen Worten beantwor
 
 ### Modul 7: Job und CronJob
 - **Konzept:** Aufgaben, die laufen und enden, und zeitgesteuerte Aufgaben.
-- **Im Projekt:** Der Sammler holt alle 10 Minuten Daten von GeoSphere (Anfragelimit beachten) und vom LWD.
+- **Im Projekt:** Der Sammler holt alle 10 Minuten Daten von GeoSphere (Anfragelimit beachten). Vorher prüfen, ob dort genug Schneedaten vorliegen.
 - **Bruch-Übung:** Die Quelle liefert einen Fehler. Wie verhält sich der Job (Wiederholungen, Fehlerzähler)?
 
 ### Modul 8: Ressourcen und Gesundheitsprüfungen
@@ -64,41 +73,34 @@ Jedes Modul ist erst fertig, wenn ich die Prüffragen in eigenen Worten beantwor
 - **Produktion:** Wie Kubernetes kranke oder überlastete Anwendungen erkennt und behandelt.
 - **Bruch-Übung:** Speicherlimit zu klein setzen (OOMKilled), Probe absichtlich fehlschlagen lassen.
 
-### Modul 9: Pakete schnüren (Helm oder Kustomize)
-- **Konzept:** Wie man viele YAML-Dateien wiederverwendbar macht.
-- **Im Projekt:** Die gesamte Plattform lässt sich mit einem Befehl installieren.
+### Modul 9: Pakete schnüren (Helm oder Kustomize) (gestrichen)
 
 ### Modul 10: Monitoring (Prometheus und Grafana)
 - **Konzept:** Metriken, Scraping, Dashboards. Der erste Kontakt mit Observability.
-- **Im Projekt:** Überwachung der Plattform selbst (CPU, Speicher, Fehler) und Dashboard für Schnee und Wetter.
+- **Im Projekt:** Dashboard für Schnee und Wetter (Etappe 1), Überwachung der Plattform selbst mit Prometheus (Etappe 2).
 
 ### Modul 11: Alarme und Anomalieerkennung
 - **Konzept:** Schwellwerte gegen statistische Erkennung. Was ist eine Anomalie?
-- **Im Projekt:** Ausreißer in den Rohdaten, ausgefallene Stationen, Neuschnee-Alarm.
+- **Im Projekt:** Zwei Regeln mit Alarm: Station fehlt, unplausibler Sprung.
 - **Prüfstand:** Mit bekannten, künstlich eingebauten Fehlern messen, wie viele erkannt werden.
 
 ## Teil C: Mini-Dynatrace
 
-### Modul 12: Die Kubernetes-API von Hand
-- **Konzept:** REST, Ressourcentypen (Gruppe, Version, Art), watch.
-- **Praxis:** `kubectl proxy` und `curl`, dann dasselbe mit der Python-Bibliothek. Ein Skript, das bei Änderungen etwas meldet.
-
-### Modul 13: Controller und eigene Ressourcentypen (CRD)
-- **Konzept:** Die Schleife beobachten, vergleichen, handeln. Operatoren.
-- **Im Projekt:** Ein Controller, der pro Datenquelle automatisch Sammler anlegt und am Leben hält.
+### Modul 12: Die Kubernetes-API von Hand (gestrichen)
+### Modul 13: Controller und eigene Ressourcentypen (CRD) (gestrichen)
 
 ### Modul 14: OpenTelemetry
-- **Konzept:** Metriken, Logs und Traces. Eine Anfrage durch mehrere Dienste verfolgen.
-- **Im Projekt:** Alle Dienste der Plattform senden Telemetrie.
+- **Konzept:** Metriken, Logs und Traces.
+- **Im Projekt:** Die Dienste senden Metriken an Prometheus, Logs liest man mit `kubectl logs`. Traces erst nach Etappe 3 als Erweiterung.
 
 ### Modul 15: Chaos Engineering
 - **Konzept:** Fehler absichtlich auslösen, um zu sehen, ob man sie bemerkt und versteht.
-- **Im Projekt:** Sammler hängt, Datenbank langsam, Pod stürzt ab. Eine Liste von Szenarien mit bekannter Ursache.
+- **Im Projekt:** Sammler hängt, Datenbank langsam, Pod stürzt ab. Genau 5 Szenarien mit bekannter Ursache, als einfache Skripte.
 
 ### Modul 16: SRE-Agent
-- **Konzept:** Ein Agent mit Werkzeugen (Metriken, Logs, Pod-Status) untersucht eine Störung und vermutet die Ursache.
+- **Konzept:** Ein Agent mit 3 nur lesenden Werkzeugen (Metriken, Logs, Pod-Status) untersucht eine Störung und vermutet die Ursache.
 - **Im Projekt:** Läuft lokal mit Ollama. Prüfstand: Wie oft nennt er in den Chaos-Szenarien die richtige Ursache?
-- **Entwurfsfragen (meine Entscheidungen):** Welche Werkzeuge bekommt er, was darf er ändern, was nur lesen?
+- **Entwurfsfragen (meine Entscheidungen):** Wie sehen die Werkzeuge genau aus, und wie prüfe ich seine Aussagen gegen die Daten?
 
 ## Abschluss: Dokumentation für Bewerbungen
 - Architekturdiagramm, kurze Begründungen der wichtigsten Entscheidungen, Ergebnisse des Prüfstands (Trefferquote des Agenten), Nachweis der Chaos-Szenarien.
