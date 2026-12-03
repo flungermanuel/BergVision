@@ -21,8 +21,9 @@ Ein Eintrag pro Commit. Vorhersage wird **vor** dem Lesen des Diffs notiert.
 | Datum, Commit | Absicht | Vorhersage | Umfang | Auffälliges | Beweis | Entscheidung (+Grund) |
 |---|---|---|---|---|---|---|
 | 03.12.2026, `2356360` | Projektbrief neu gliedern und verschlanken (Schritt 0) | keine notiert | 1 Datei, +129 / -80 | KI hat vorher nicht nach der Vorhersage gefragt; KI hat Inhalte selbst ergänzt (u. a. Nicht-Ziele, Erfolgskriterien); Schneedaten bei GeoSphere ungeprüft | Wortzahl 1.290 (unter 1.500), 11 Abschnitte, Statuszeile geprüft (von KI ausgeführt) | Übernommen: Ich will fertig werden, kein Endlosprojekt, und vor allem Review lernen |
+| 03.12.2026, `1eac781` | Idee schärfen: Pitch, Annahmen, Zeitbudget, Go/No-Go (Schritt 1) | "Ich muss meinen Zeitplan strikt einhalten, ca. jeden Wochentag 1 h." Halb richtig: verbindlicher ja, aber kein Tagesplan; übersehen habe ich Stundenlog und Prüfpunkte | 3 Dateien, +86 / -7 (2 neu, Brief geändert) | KI hat Streichliste selbst formuliert (nicht einzeln bestätigt); KI hat Leser-Zeile im Brief ergänzt; Alternativen k8sgpt/HolmesGPT nicht geprüft; 150 h ist Rechnung, keine Messung | Wortzahl Brief 1.443 (unter 1.500), `git diff --stat` geprüft (von KI ausgeführt) | Übernommen: Stundenbudget passt zu meiner schwankenden Zeit, und die Abbruchregel verhindert ein Endlosprojekt |
 
-*Eintrag zu `2356360` auf meine Bitte von der KI formuliert.*
+*Einträge zu `2356360` und `1eac781` auf meine Bitte von der KI formuliert.*
 
 ## Mustertabelle (Auswertung nach je 10 Reviews)
 | Fehlertyp | Wie oft | Wie gefunden | Neue Regel |
