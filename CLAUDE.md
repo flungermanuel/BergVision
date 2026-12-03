@@ -32,7 +32,7 @@ Der Lernplan steht in `LERNPLAN.md`, mein Fortschritt in `LERNSTAND.md`. Lies be
 
 Ich will lernen, KI-generierten Code zu lesen, zu kontrollieren und daraus die richtigen Schlüsse zu ziehen. Details und Übungen stehen in `REVIEW-TRAINING.md`. Für jede Änderung gilt:
 
-1. **Vorher:** Bevor du etwas änderst, frag mich, welche Dateien und ungefähr wie viel sich ändern wird. Warte auf meine Vorhersage.
+1. **Vorher:** Bevor du etwas änderst, stell mir Konzeptfragen und frag mich, was sich dadurch im System ändern wird (nicht, wie viele Zeilen sich ändern). Warte auf meine Antwort.
 2. **Überblick zuerst:** Zeig `git diff --stat` und sag, ob der Umfang zur Aufgabe passt.
 3. **Hunk für Hunk:** Geh den Diff Stück für Stück mit mir durch. Erkläre bei jedem Stück: Was ändert sich? Warum? Was könnte dadurch kaputtgehen?
 4. **Alles Unerbetene benennen:** Jede Änderung, um die ich nicht gebeten habe (zusätzliche Dateien, neue Abhängigkeiten, umbenannte Dinge, geänderte Tests), meldest du ausdrücklich, auch wenn sie sinnvoll wirkt.
@@ -52,3 +52,32 @@ Trainingsrunden: Nur wenn ich ausdrücklich "Trainingsrunde" sage, darfst du abs
 - Keine unnötige Komplexität. Baue die einfachste Variante, die das Konzept zeigt, und erweitere später.
 - Sicherheit: Keine echten Zugangsdaten in Dateien, die ins Git kommen. Secrets nur als Beispiele.
 - Antworte auf Deutsch.
+
+# Projekt-Arbeitsweise (Schritte 1 bis 11)
+
+Das Projekt wird in festen Schritten (1 bis 11) bearbeitet. Das Gedächtnis zwischen den Sessions ist der Project Brief.
+
+@docs/project-brief.md
+
+Die Schritte führen das **Projekt**, die Module aus `LERNPLAN.md` bleiben mein **Lernpfad**. Braucht ein Schritt ein neues Konzept, kommt zuerst das passende Modul nach dem Ablauf pro Thema. Alle Regeln oben (Diff-Review, kein Commit ohne meine Entscheidung) gelten auch in den Schritten.
+
+## Dateien
+- Schritt-Prompts: `docs/prompts/NN-name.md` (NN = Schrittnummer)
+- Ergebnisse: `docs/ergebnisse/`
+- Der Schritt-Status steht im Project Brief (Abschnitt "Schritt-Status").
+
+## Ablauf pro Session
+1. Ich sage dir "Arbeite Schritt N". Lies dann in `docs/prompts/` die Datei mit der Nummer N.
+2. Arbeite nur an diesem Schritt und befolge den Prompt. Stelle zuerst Rückfragen zu fehlenden Angaben.
+3. Lies keine anderen Schritt-Prompts, außer ich sage es.
+4. Fehlt die Datei zu Schritt N, sage es mir und rate nicht.
+
+## Abschluss (ersetzt die Abschlussregel im Schritt-Prompt)
+- Speichere das Ergebnis in `docs/ergebnisse/`.
+- Aktualisiere `docs/project-brief.md` direkt: Schreibe die geänderten Abschnitte vollständig neu (kein Anhängen), halte den Brief unter 1.500 Wörtern und setze den Schritt-Status.
+- Zeige mir die Änderungen am Brief zur Bestätigung. Committet wird erst nach meiner Entscheidung.
+- Schlussmeldung: "Schritt N abgeschlossen. Starte eine neue Session und sage: Arbeite Schritt N+1."
+
+## Regeln für die Schritte
+- Keine Entscheidungen ohne Begründung im Brief.
+- Bei Widersprüchen zwischen Brief und Schritt-Prompt frag mich.
