@@ -15,6 +15,20 @@
 - **Umfang:** schlank, drei Etappen (`docs/project-brief.md`, Abschnitt 4). Gekürzt wird beim Bauen, nicht beim Review.
 - **Pro Änderung:** Vorhersage → Diff lesen → Beweis prüfen → Entscheidung mit Grund → erst dann Commit (`REVIEW-TRAINING.md`).
 
+## Projekt-Schritte
+| Schritt | Status | Notiz |
+|---|---|---|
+| 2 Anforderungen und Scope | erledigt (03.12.2026) | MVP: Obergurgl, nur Temperatur, bis Grafana. Stationen für Scheiben 2 und 3: Obergurgl, Umhausen, Neustift/Milders, Seefeld. Nebenbei vorab verstanden (Module noch nicht abgeschlossen): Cluster, Soll gegen Ist, Pod wird neu gestartet, Daten überleben nur im Volume. |
+
+## Stundenlog
+Getrennt nach Bauen und Prozess (Planung, Review, Doku). Zählt für die Abbruchregel im Brief.
+
+| Datum | Stunden | Art | Was |
+|---|---|---|---|
+| 03.12.2026 | ca. 2 | Prozess | Schritt 2: Anforderungen, Scope, Stationsprüfung; Erklärungen Scheiben, Cluster, Volume |
+
+*Stunden für Modul 0 und Schritte 0 bis 1 wurden nicht erfasst.*
+
 ## Review-Protokoll
 Ein Eintrag pro Commit. Vorhersage wird **vor** dem Lesen des Diffs notiert.
 
