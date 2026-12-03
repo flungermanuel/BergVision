@@ -21,9 +21,24 @@ Wunschgebiet: Kühtai, Hochgurgl/Obergurgl, Axamer Lizum. Ergebnis aus der GeoSp
 | Kühtai | **nein** | UMHAUSEN (11117), 1035 m, 11 km; HAIMING (11309), 659 m, 11 km |
 | Axamer Lizum | **nein** | NEUSTIFT/MILDERS (11324), 1007 m, 10 km; PATSCHERKOFEL (11126), 2251 m, 12 km |
 
-Eine Stichprobe der aktuellen Werte (ein Zeitpunkt, 03.12.2026 18:10 UTC) zeigte bei OBERGURGL Temperatur und Wind, aber **keine Schneehöhe**. Schneehöhe lieferten in dieser Stichprobe nur UMHAUSEN, NEUSTIFT/MILDERS und PITZTALER GLETSCHER. Ein Zeitpunkt beweist nichts; der Schneedaten-Test vor Modul 7 (`01-annahmen.md`) bleibt nötig.
+**Datenprüfung über 30 Tage** (03.11. bis 03.12.2026, alle 51 aktiven Tiroler Stationen, eine Anfrage). Prozent = Anteil der 10-Minuten-Zeitpunkte mit Wert:
 
-**Vorschlag:** MVP mit OBERGURGL (näher am Wunschgebiet geht nicht). Endgültige Liste (3 bis 5 Stationen) nach dem Schneedaten-Test.
+| Station | Höhe | Schneehöhe | Temperatur | Entfernung zu Kühtai |
+|---|---|---|---|---|
+| OBERGURGL (11127) | 1941 m | 81 % | 100 % | 37 km |
+| UMHAUSEN (11117) | 1035 m | 100 % | 100 % | 11 km |
+| NEUSTIFT/MILDERS (11324) | 1007 m | 100 % | 100 % | 21 km |
+| SEEFELD (11119) | 1182 m | 100 % | 100 % | 17 km |
+| PITZTALER GLETSCHER (11316) | 2864 m | 100 % | 0 % | 33 km |
+
+Tirol gesamt: 28 Stationen mit mindestens 99 % Schneehöhe, 21 ganz ohne. "Vorhanden" heißt nicht "richtig": KOESSEN (588 m) meldete einmal 158 cm bei sonst 0 bis 1 cm, vermutlich ein Messfehler (Fall für F-10). 30 Tage Frühwinter sagen nichts über einen ganzen Winter.
+
+*Korrektur:* Eine frühere Stichprobe mit nur einem Zeitpunkt hatte für OBERGURGL keine Schneehöhe gezeigt. Die 30-Tage-Prüfung widerlegt das. Ein Zeitpunkt reicht nicht für eine Aussage über eine Datenquelle.
+
+**Entscheidung (03.12.2026):**
+- MVP (Scheibe 1): OBERGURGL, nur Temperatur.
+- Scheiben 2 und 3: OBERGURGL, UMHAUSEN, NEUSTIFT/MILDERS, SEEFELD. Alle vier mit vollständiger Temperatur und (fast) vollständiger Schneehöhe, nahe am Wunschgebiet.
+- PITZTALER GLETSCHER nicht, weil die Temperatur ganz fehlt.
 
 ## Funktionale Anforderungen
 

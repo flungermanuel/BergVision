@@ -34,7 +34,7 @@
 
 Kubernetes-Themen dabei: Container, Pod, Deployment, Service, ConfigMap/Secret/Namespace, Volumes/StatefulSet, CronJob, Ressourcen und Gesundheitsprüfungen.
 
-**Datenquelle:** nur **GeoSphere Austria Data Hub** (TAWES, 10 Minuten, GeoJSON ohne Schlüssel). Limit laut Doku: 240 Anfragen/h, 5/s. Schneedaten ungeprüft.
+**Datenquelle:** nur **GeoSphere Austria Data Hub** (TAWES, 10 Minuten, GeoJSON ohne Schlüssel). Limit laut Doku: 240 Anfragen/h, 5/s. Schneehöhe an 28 Tiroler Stationen vorhanden (30 Tage geprüft).
 
 **Namensnennung ist Pflicht** (CC BY 4.0) und muss im Dashboard stehen: Datenquelle GeoSphere Austria. Falls später Landesdaten dazukommen: "Datenquelle: Land Tirol - data.tirol.gv.at".
 
@@ -96,7 +96,7 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 **Die drei größten:**
 1. **Umfang gegen Zeit:** 13 Module offen. Grobe, nicht gemessene Schätzung: 20 bis 28 Wochen bei 5 h/Woche. Gegenmaßnahme: schlanker Umfang, drei Etappen, Stundenbudget mit Abbruchregel (Abschnitt 6), nach Etappe 1 Stunden mit dem Budget vergleichen.
 2. **Arbeitsspeicher:** Cluster, Datenbank, Monitoring und Ollama gleichzeitig sind bei 15,4 GB voraussichtlich eng; nur kleine Modelle realistisch, das kann die Trefferquote senken. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau (Abschnitt 4), früh messen, Teile nacheinander laufen lassen.
-3. **Datenzugang:** Schneedaten ungeprüft; Kühtai und Axamer Lizum haben keine TAWES-Station. Gegenmaßnahme: Test vor Modul 7.
+3. **Datenqualität:** Werte können falsch sein (z. B. 158 cm Ausreißer in Kössen); nur Frühwinter geprüft. Gegenmaßnahme: Regel "unplausibler Sprung".
 
 **Weitere:**
 - Messdaten können Lücken und Ausreißer haben: Plausibilitätsprüfung einplanen.
@@ -115,10 +115,10 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 | Budget in Stunden statt Wochen, je Etappe einmal + 10 h, dann streichen | Meine Zeit schwankt; feste Grenze verhindert ein Endlosprojekt |
 | Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 (Ollama-Test und Budget am Ende von Etappe 1) | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
 | MVP: eine Station (Obergurgl), Temperatur, bis Grafana; Alarme nur in der Oberfläche; 90 Tage Aufbewahrung | Kleinste vorführbare Scheibe; Benachrichtigungen kosten Zeit ohne Lernwert |
+| Stationen: Obergurgl, Umhausen, Neustift/Milders, Seefeld | Nahe am Wunschgebiet (Kühtai, Axamer Lizum haben keine Station), Temperatur und Schnee fast vollständig |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.
-- Schneedaten und endgültige Stationen (Test vor Modul 7).
 - Schwellen für "unplausibler Sprung" bestätigen (`02-anforderungen.md`, F-10).
 - kind oder k3d.
 - Ollama-Modell (Test Ende Etappe 1).
