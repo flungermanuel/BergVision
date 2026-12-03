@@ -1,11 +1,12 @@
-# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.2, 03.12.2026)
+# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.3, 03.12.2026)
 
 ## 1 Name und Pitch
 **BergVision:** Eine kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird und bei der ein Agent die Ursache gezielt ausgelöster Störungen vermutet.
 
 ## 2 Bewerbungsziel
 - Ziel: Vollzeit-Einstieg nach dem Studium, Dynatrace Research & Development.
-- Zeitpunkt der ersten Bewerbung: noch offen.
+- Zeitpunkt: Studienende Sommer 2027; bis dahin mindestens Etappe 2 vorzeigbar. Erste Bewerbung noch offen.
+- Leser: Entwickler aus R&D. Soll README mit Architekturbild, Demo, Trefferquote und Review-Protokoll sehen.
 - Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell, an dem ich lerne und das ich in Bewerbungen zeigen kann.
 
 ## 3 Problem und Zielnutzer
@@ -64,7 +65,8 @@ Geht nach Etappe 2 die Zeit aus, ist das Projekt trotzdem vorzeigbar.
 Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 
 ## 6 Rahmenbedingungen
-- **Zeit:** 5 Stunden pro Woche.
+- **Zeit:** im Schnitt 5 Stunden pro Woche, schwankend. Budget in Stunden (≈ 150 h bis Ende Juni 2027): Etappe 1 55 h, Etappe 2 40 h, Etappe 3 30 h, Doku 10 h, Puffer 15 h. Stundenlog getrennt nach Bauen und Prozess.
+- **Abbruchregel:** Etappenbudget aufgebraucht → einmal + 10 h; danach Streichliste (`docs/ergebnisse/01-pitch.md`) und Etappe abschließen. Etappe 1 über 65 h → Etappe 3 entfällt.
 - **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
 - **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
 - **Betrieb:** lokal und kostenlos (Docker, kind oder k3d, Ollama). Keine echten Zugangsdaten im Git.
@@ -92,7 +94,7 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 
 ## 9 Risiken
 **Die drei größten:**
-1. **Umfang gegen Zeit:** 13 Module offen. Grobe, nicht gemessene Schätzung: 20 bis 28 Wochen bei 5 h/Woche. Gegenmaßnahme: schlanker Umfang, drei Etappen, nach Etappe 1 Aufwand mit der Schätzung vergleichen.
+1. **Umfang gegen Zeit:** 13 Module offen. Grobe, nicht gemessene Schätzung: 20 bis 28 Wochen bei 5 h/Woche. Gegenmaßnahme: schlanker Umfang, drei Etappen, Stundenbudget mit Abbruchregel (Abschnitt 6), nach Etappe 1 Stunden mit dem Budget vergleichen.
 2. **Arbeitsspeicher:** Cluster, Datenbank, Monitoring und Ollama gleichzeitig sind bei 15,4 GB voraussichtlich eng; nur kleine Modelle realistisch, das kann die Trefferquote senken. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau (Abschnitt 4), früh messen, Teile nacheinander laufen lassen.
 3. **Datenzugang:** Limits, Intervalle und Schneedaten bei GeoSphere ungeprüft. Gegenmaßnahme: vor dem Sammlerbau prüfen.
 
@@ -110,12 +112,14 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 | Trefferquote ohne vorab festen Zielwert | Ohne erste Messung wäre ein Zielwert geraten |
 | Repository erst privat, später öffentlich | Veröffentlichen, wenn etwas Vorzeigbares da ist |
 | Code englisch, Commits und Lerndoku deutsch | Code für Bewerbungen lesbar, Lernen in der Muttersprache |
+| Budget in Stunden statt Wochen, je Etappe einmal + 10 h, dann streichen | Meine Zeit schwankt; feste Grenze verhindert ein Endlosprojekt |
+| Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 (Ollama-Test und Budget am Ende von Etappe 1) | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.
-- Datenzugang: Limits, Intervalle, Schneedaten bei GeoSphere.
+- Datenzugang: Limits, Intervalle, Schneedaten bei GeoSphere (Test vor Modul 7, `docs/ergebnisse/01-annahmen.md`).
 - kind oder k3d.
-- Welches Ollama-Modell läuft auf dem Rechner brauchbar?
+- Welches Ollama-Modell läuft brauchbar? (Test am Ende von Etappe 1)
 - Planungsschritte 1 bis 6 kürzen oder zusammenfassen? (Vorschlag, noch nicht entschieden)
 
 ## 11 Schritt-Status
@@ -124,7 +128,7 @@ Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweili
 | Schritt | Status | Ergebnisdatei |
 |---|---|---|
 | 0 | erledigt (03.12.2026) | `docs/project-brief.md` |
-| 1 | offen | – |
+| 1 | erledigt (03.12.2026) | `docs/ergebnisse/01-pitch.md`, `docs/ergebnisse/01-annahmen.md` |
 | 2 | offen | – |
 | 3 | offen | – |
 | 4 | offen | – |
