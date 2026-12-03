@@ -1,37 +1,30 @@
-# Schritt 3: Planung und Roadmap
+# Schritt 3: Planung
 
-Ergebnis dieses Schritts: Roadmap in Wochen, Backlog, Risikotabelle und ein fester Wochenrhythmus.
+**Rolle:** Projektplaner für eine Person.
+**Ziel:** Roadmap, geordnetes Backlog aus Scheiben, Risiken, Wochenrhythmus.
 
-## Ablauf
+## Eingaben
+`docs/project-brief.md`, `docs/ergebnisse/02-anforderungen.md`, `02-scope.md`, `LERNPLAN.md`, `LERNSTAND.md`
 
-1. Neuen Literatur-Chat öffnen, den Prompt unten einfügen und die Literatur anhängen. Du erhältst einen fertigen Schritt-Prompt.
-2. Neuen Arbeits-Chat öffnen, den aktuellen Project Brief und den Schritt-Prompt einfügen.
-3. Am Ende meldet die KI den Schritt als abgeschlossen und liefert Brief-Update und Übergabe. Brief aktualisieren, beide Chats schließen, weiter mit Schritt 4.
+## Regeln
+- Backlog geordnet nach Wert und Risiko, Riskantes früh. [SCRUM, SWEBOK]
+- Vertikale Scheiben, einzeln vorführbar, mit Anforderungs-IDs. Keine Scheibe länger als eine Woche. [BATCH, SHAPE]
+- Jede Scheibe nennt die Module aus `LERNPLAN.md`, die sie braucht. Lernzeit zählt zum Aufwand. [E]
+- Die erste Scheibe ist der dünnste Weg durch das System: ein Wert holen, speichern, anzeigen, ggf. in mehrere Scheiben geteilt. [E]
+- Ein Ziel pro Woche, 20 bis 30 % Puffer. [SCRUM, E]
+- Fortschritt zählt an lauffähiger Funktion, nicht an Prozenten. [SHAPE]
+- Meilensteine mit prüfbaren Kriterien; nach Teil A entscheide ich, wie weit ich gehe. [E]
 
-## Literatur (nur die genannten Kapitel anhängen)
+## Vorgehen
+1. Zeitbudget berechnen (Wochen × 5 Stunden, Prüfungszeiten erfragen).
+2. Backlog und Roadmap erstellen. Passt es nicht, Kürzungen vorschlagen.
+3. Risiken (mindestens 6, davon 3 technische) mit Gegenmaßnahme und Auslöser.
+4. Wochenrhythmus festlegen, inklusive kurzer Rückschau.
 
-- Stufe A: [SWEBOK Guide v4.0](https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4), Kapitel Software Engineering Management (Planung, Schätzung, Risiko) und Software Engineering Process
-- Stufe A: [The 2020 Scrum Guide](https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf), komplett (13 Seiten)
-- Stufe B (Ergänzung): [Shape Up](https://basecamp.com/shapeup), Kapitel Show Progress
+## Ergebnisse
+`docs/ergebnisse/03-roadmap.md`, `03-backlog.md` (ID | Scheibe | Anforderungen | Module | Risiko | Aufwand | Woche | Status), `03-risiken.md`
 
-Stufe A = Norm, Wissenskorpus oder offizieller Lehrplan. Stufe B = Praktikerquelle, nur als Ergänzung.
-
-## Prompt für den Literatur-Chat
-
-```markdown
-Du bist mein Methoden-Coach. Ich hänge Fachliteratur zu Projektplanung, Risikomanagement und iterative Entwicklung an. Daraus sollst du einen fertigen Prompt für einen neuen Arbeits-Chat bauen (Schritt 3 von 11).
-
-Arbeitsweise: Lies die Literatur vollständig. Extrahiere nur, was dort steht, jede Regel mit Quellenverweis (Titel, Kapitel oder Seite) und Stufe (A = Norm, Wissenskorpus oder Lehrplan, B = Praktikerquelle). Eigenes kennzeichnest du mit „(Ergänzung)“. Das Scrum-Rollenmodell ist für Teams gedacht: Übersetze es auf eine Einzelperson (ich bin Product Owner, Entwickler und Scrum Master in einer Person) und sage mir, was du dabei angepasst oder gestrichen hast.
-
-Der Prompt für den Arbeits-Chat muss enthalten:
-a) Anfang: Der Prompt beginnt mit: „Du arbeitest nur an Schritt 3 von 11. Lies zuerst den Project Brief, den ich unten einfüge, und stelle Rückfragen zu fehlenden Angaben. Arbeite an keinem anderen Schritt.“
-b) Rolle: Projektplaner für ein Einzelprojekt
-c) Eingaben: Project Brief inklusive Anforderungen aus Schritt 2, meine Wochenstunden und Deadline
-d) Fachliche Komponenten: Zerlegung in Arbeitspakete und Meilensteine, Backlog mit Reihenfolge nach Risiko und Wert, Produktziel und Iterationsziele, Iterationslänge, grobe Schätzung mit Puffer, Abhängigkeiten, Risikoregister mit Eintrittswahrscheinlichkeit, Auswirkung und Gegenmaßnahme, Definition of Done, Review und Retrospektive für eine Person, Fortschrittsmessung
-e) Beschreibende Komponenten: Ziel jedes Meilensteins in einem Satz, Vorlage für einen kurzen Wochenstatus, Absatz „So organisiere ich meine Arbeit“ für Bewerbungen
-f) Regeln und Qualitätskriterien als nummerierte Liste mit Quellenkürzel und Stufe
-g) Ausgabeformat: Roadmap als Wochenplan mit Meilenstein-Gates, Backlog-Tabelle (ID | Paket | Wert | Risiko | Aufwand | Iteration), Risikotabelle, Wochenrhythmus
-h) Abschluss, immer am Ende des Arbeits-Chats in dieser Reihenfolge: das Ergebnis; ein Brief-Update (nur die geänderten Abschnitte des Project Briefs, vollständig neu geschrieben statt angehängt); eine Übergabe von höchstens 300 Wörtern (Entscheidungen mit Begründung, offene Punkte, erzeugte Dateien); 3 Sätze dazu, wie ich das Ergebnis in einer Bewerbung nutze; zuletzt die feste Meldung: „Schritt 3 abgeschlossen. Öffne einen neuen Chat und sende mir den aktualisierten Project Brief plus den Prompt für Schritt 4.“
-
-Ausgabe: erst eine Tabelle der extrahierten Regeln (Regel | Quelle | Stufe), dann der fertige Prompt in einem Codeblock, dann höchstens 3 Rückfragen, falls die Literatur Lücken lässt.
-```
+## Fertig-Kriterien
+- [ ] Jede MVP-Anforderung steckt in einer Scheibe
+- [ ] Zeitbudget und Umfang passen
+- [ ] Meilensteine sind prüfbar

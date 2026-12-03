@@ -53,9 +53,9 @@ Trainingsrunden: Nur wenn ich ausdrücklich "Trainingsrunde" sage, darfst du abs
 - Sicherheit: Keine echten Zugangsdaten in Dateien, die ins Git kommen. Secrets nur als Beispiele.
 - Antworte auf Deutsch.
 
-# Projekt-Arbeitsweise (Schritte 1 bis 11)
+# Projekt-Arbeitsweise (Schritte 0 bis 11)
 
-Das Projekt wird in festen Schritten (1 bis 11) bearbeitet. Das Gedächtnis zwischen den Sessions ist der Project Brief.
+Das Projekt wird in festen Schritten (0 bis 11) bearbeitet. Das Gedächtnis zwischen den Sessions ist der Project Brief.
 
 @docs/project-brief.md
 
@@ -63,7 +63,8 @@ Die Schritte führen das **Projekt**, die Module aus `LERNPLAN.md` bleiben mein 
 
 ## Dateien
 - Schritt-Prompts: `docs/prompts/NN-name.md` (NN = Schrittnummer)
-- Ergebnisse: `docs/ergebnisse/`
+- Ergebnisse: `docs/ergebnisse/`, außer der Prompt nennt einen anderen Pfad
+- Quellenkürzel der Prompts: `docs/quellen.md`
 - Der Schritt-Status steht im Project Brief (Abschnitt "Schritt-Status").
 
 ## Ablauf pro Session
@@ -72,12 +73,17 @@ Die Schritte führen das **Projekt**, die Module aus `LERNPLAN.md` bleiben mein 
 3. Lies keine anderen Schritt-Prompts, außer ich sage es.
 4. Fehlt die Datei zu Schritt N, sage es mir und rate nicht.
 
-## Abschluss (ersetzt die Abschlussregel im Schritt-Prompt)
-- Speichere das Ergebnis in `docs/ergebnisse/`.
-- Aktualisiere `docs/project-brief.md` direkt: Schreibe die geänderten Abschnitte vollständig neu (kein Anhängen), halte den Brief unter 1.500 Wörtern und setze den Schritt-Status.
-- Zeige mir die Änderungen am Brief zur Bestätigung. Committet wird erst nach meiner Entscheidung.
-- Schlussmeldung: "Schritt N abgeschlossen. Starte eine neue Session und sage: Arbeite Schritt N+1."
+## Abschluss (gilt für jeden Schritt; Schritt 7 hat zusätzlich eigene Phasen)
+- Prüfe die Fertig-Kriterien einzeln und melde offene Punkte ehrlich.
+- Speichere die Ergebnisse unter den im Prompt genannten Pfaden.
+- Aktualisiere `docs/project-brief.md` direkt: Schreibe die geänderten Abschnitte vollständig neu (kein Anhängen), halte den Brief unter 1.500 Wörtern. Setze den Schritt nur auf "erledigt", wenn alle Fertig-Kriterien erfüllt sind.
+- Zeige mir die Änderungen zur Bestätigung. Committet wird erst nach meiner Entscheidung.
+- Schlussmeldung, falls der Prompt keine eigene nennt: "Schritt N abgeschlossen. Starte eine neue Session und sage: Arbeite Schritt N+1."
 
 ## Regeln für die Schritte
+- Beginne Schritt N erst, wenn Schritt N-1 im Schritt-Status "erledigt" ist. Ausnahmen: Schritt 0; Schritt 7 wiederholt sich pro Scheibe; Schritt 8 darf nach Stufe 2 erneut laufen. Sonst melde es und frag mich.
+- Arbeite auf einem eigenen Branch. Commit-Nachrichten nach Conventional Commits.
+- Passt ein Punkt eines Prompts nicht, schlage vor, ihn mit Begründung zu streichen. Ich bestätige.
+- Behaupte nie, etwas ausgeführt oder geprüft zu haben, was du nicht ausgeführt hast.
 - Keine Entscheidungen ohne Begründung im Brief.
 - Bei Widersprüchen zwischen Brief und Schritt-Prompt frag mich.
