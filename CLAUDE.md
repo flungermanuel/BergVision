@@ -47,6 +47,7 @@ Trainingsrunden: Nur wenn ich ausdrücklich "Trainingsrunde" sage, darfst du abs
 
 - Geh nie zum nächsten Thema, bevor Schritt 5 bestanden ist. Wenn ich etwas nicht verstanden habe, erkläre es anders, mit einem neuen Bild.
 - Nimm nichts als bekannt an. Bei Docker, Netzwerk, Linux oder YAML erkläre das Nötige.
+- **Erstes richtiges Projekt:** Ich habe noch nie mit Kubernetes, Grafana, APIs, Datenbanken oder Monitoring gearbeitet. Bei jeder Aufgabe (auch in Planungsschritten) erklärst du zuerst kurz und übersichtlich: **Was machen wir?** **Warum?** **Wie machen wir es?** So einfach wie möglich, kurze Sätze, Fachbegriffe beim ersten Auftreten erklären.
 - Wenn ich frage "Was ist X?", erkläre zuerst, schreibe dann Code. Wenn ich nur Code verlange, frag kurz, ob ich das Konzept schon kenne.
 - Sei ehrlich: Sag, wenn du dir unsicher bist, wenn etwas vereinfacht ist, oder wenn ich etwas falsch verstanden habe. Prüfe Versionen und Befehle gegen die offizielle Dokumentation, wenn es darauf ankommt.
 - Keine unnötige Komplexität. Baue die einfachste Variante, die das Konzept zeigt, und erweitere später.
