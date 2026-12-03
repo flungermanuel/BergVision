@@ -1,89 +1,138 @@
-# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (Entwurf v1.0, 02.12.2026)
+# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.2, 03.12.2026)
 
-## Worum es geht
-Ich bin Informatikstudent in Innsbruck und lerne Kubernetes und Observability von null, mit dem Ziel, mich später bei Dynatrace (Research & Development) bewerben zu können. Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell, an dem ich lerne und das ich in Bewerbungen zeigen kann.
+## 1 Name und Pitch
+**BergVision:** Eine kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird und bei der ein Agent die Ursache gezielt ausgelöster Störungen vermutet.
 
-Das Projekt hat zwei Stufen, die aufeinander aufbauen:
+## 2 Bewerbungsziel
+- Ziel: Vollzeit-Einstieg nach dem Studium, Dynatrace Research & Development.
+- Zeitpunkt der ersten Bewerbung: noch offen.
+- Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell, an dem ich lerne und das ich in Bewerbungen zeigen kann.
 
-1. **Berg-Datenplattform (Stufe 1):** Eine Anwendung, die öffentliche Wetter-, Schnee- und Lawinendaten für Tirol sammelt, speichert, anzeigt und auf Auffälligkeiten prüft. Sie läuft auf einem lokalen Kubernetes-Cluster. Hier lerne ich Kubernetes-Grundlagen an einer Anwendung, die mich selbst interessiert (Skitouren, Freeride).
-2. **Mini-Dynatrace (Stufe 2):** Die Plattform aus Stufe 1 wird zum Überwachungsobjekt. Ich baue ein System, das sie misst, Auffälligkeiten erkennt und mit einem Agenten die Ursache vermutet. Das ist das Projekt, das ich in Bewerbungen zeige.
+## 3 Problem und Zielnutzer
+- **Ich als Tourengeher (Skitouren, Freeride):** sehen, wo in Tirol Neuschnee fällt, wie sich Wind und Temperatur entwickeln und wann Bedingungen günstig oder heikel sind.
+- **Ich als Betreiber:** bemerken, wenn etwas ausfällt, und wissen, warum.
+- **Bewerbungsgespräch:** Ich kann erklären: Was passiert, wenn etwas ausfällt, und woher weiß ich es?
 
-## Lernziel (wichtiger als das Produkt)
-- Konzepte, Architektur und Orchestrierung verstehen, nicht Syntax auswendig schreiben.
-- KI-generierten Code und YAML **lesen, prüfen und bewerten** können (Diff-Review). Das ist eine Kernfähigkeit, siehe `REVIEW-TRAINING.md`.
-- Ein Ergebnis, das ich im Gespräch erklären kann: Was passiert, wenn etwas ausfällt, und woher weiß ich es?
+**Kein Warndienst:** Die Anwendung ist keine Lawinenwarnung und kein Ersatz für den amtlichen Lawinenlagebericht. Das muss in der Anwendung sichtbar so stehen. Der amtliche Lawinenlagebericht gilt.
 
-Arbeitsweise und Lehrerrolle stehen in `CLAUDE.md`, der Lernpfad in `LERNPLAN.md`, mein Fortschritt in `LERNSTAND.md`.
-
-## Leitprinzip der Architektur
-Daten → Erkenntnisse → Darstellung.
+## 4 Kernidee
+**Leitprinzip:** Daten → Erkenntnisse → Darstellung.
 - Sammler holen Rohdaten, speichern sie unverändert und markieren Qualität (fehlende Werte, Ausreißer).
 - Auswertungen laufen aus gespeicherten Daten, nicht direkt aus den Quellen.
-- Alarme und Erklärungen basieren auf nachprüfbaren Zahlen. Ein Agent darf Ursachen vermuten, aber seine Aussagen werden gegen die Daten geprüft.
+- Alarme und Erklärungen basieren auf nachprüfbaren Zahlen. Ein Agent darf Ursachen vermuten, seine Aussagen werden gegen die Daten geprüft.
 
-## Stufe 1: Berg-Datenplattform
+**Schlank vor vollständig:** Das Projekt soll fertig werden. Gekürzt wird beim Bauen, nicht beim Review.
 
-### Nutzen
-Für mich: sehen, wo in Tirol Neuschnee fällt, wie sich Wind und Temperatur entwickeln, und wann Bedingungen für Touren günstig oder heikel sind. Keine Lawinenwarnung und kein Ersatz für den amtlichen Lawinenlagebericht. Das muss in der Anwendung sichtbar so stehen.
-
-### Datenquellen (Stand der Recherche)
-- **GeoSphere Austria Data Hub:** Wetterstationen, 10-Minuten-Auflösung, Zugriff per Schnittstelle als GeoJSON, ohne Schlüssel. Es gibt ein Anfragelimit pro Abruf (Dokumentation prüfen).
-- **Lawinenwarndienst Tirol (LWD):** etwa 200 Wettermessstationen, Rohdaten unter CC BY 4.0, Zugriff zum Beispiel über das Python-Paket `lwdmeteo`. Rohdaten enthalten Lücken und Ausreißer.
-- **Euregio-Lawinenreport (optional, später):** täglich zur Saison, Datenformat CAAML v6. Ob es eine offene Abruf-Schnittstelle gibt, ist **nicht geprüft**.
-- **Hydro Online Tirol (optional):** Schneehöhen und Niederschlag, ebenfalls Landesdaten.
-- **Lizenz:** Namensnennung ist Pflicht, z. B. "Datenquelle: Land Tirol - data.tirol.gv.at" bzw. GeoSphere Austria. Muss im Dashboard stehen.
-
-### Komponenten
-1. **Sammler:** CronJobs, die Daten holen (Anfragelimit beachten) und speichern.
-2. **Zeitreihen-Datenbank** mit persistentem Speicher.
-3. **API** vor der Datenbank.
-4. **Dashboard** (Grafana) für Karte/Verlauf von Schnee, Temperatur, Wind.
-5. **Anomalieerkennung und Alarme:** ausgefallene Stationen, unplausible Sprünge, Neuschnee-Schwellen.
+### Stufe 1: Berg-Datenplattform (jeweils minimal)
+1. **Sammler:** ein CronJob, der Daten holt (Anfragelimit beachten) und speichert.
+2. **Eine Datenbank** für Zeitreihen mit persistentem Speicher.
+3. **Eine kleine API** vor der Datenbank.
+4. **Dashboard** (Grafana) für Verlauf von Schnee, Temperatur, Wind.
+5. **Zwei Anomalieregeln mit Alarm:** Station fehlt, unplausibler Sprung.
 6. **Monitoring** der Plattform selbst (Prometheus).
 
-### Kubernetes-Themen, die dabei dran sind
-Container, Pod, Deployment, Service, ConfigMap/Secret/Namespace, Volumes/StatefulSet, CronJob, Ressourcen und Gesundheitsprüfungen, Helm oder Kustomize. Reihenfolge laut `LERNPLAN.md`, Teil A und B.
+Kubernetes-Themen dabei: Container, Pod, Deployment, Service, ConfigMap/Secret/Namespace, Volumes/StatefulSet, CronJob, Ressourcen und Gesundheitsprüfungen.
 
-## Stufe 2: Mini-Dynatrace
+**Datenquelle:** nur **GeoSphere Austria Data Hub** (Wetterstationen, 10-Minuten-Auflösung, GeoJSON ohne Schlüssel). Anfragelimit in der Dokumentation prüfen. Ob die nötigen Schneedaten dort ausreichend vorliegen, ist ungeprüft.
 
-1. **Telemetrie:** Alle Dienste senden Metriken, Logs und Traces mit OpenTelemetry.
-2. **Sammeldienst:** Speichert Telemetrie und zeigt, welcher Dienst von welchem abhängt.
-3. **Kubernetes-API und Controller:** Eigenes Wissen über die API (REST, watch). Ein einfacher Controller, der Sammler pro Datenquelle verwaltet, evtl. eigener Ressourcentyp.
-4. **Chaos-Szenarien:** Absichtlich Fehler auslösen (Sammler hängt, Datenbank langsam, Pod stürzt ab, falsche Konfiguration). Jedes Szenario hat eine **bekannte Ursache**.
-5. **Erkennung und SRE-Agent:** Ein Agent (lokal mit Ollama) bekommt Werkzeuge (Metriken abfragen, Logs lesen, Pod-Status prüfen) und nennt eine Ursachenvermutung. Er darf zunächst **nur lesen**, nichts ändern.
-6. **Prüfstand:** Wie oft nennt der Agent in den Chaos-Szenarien die richtige Ursache? Die Trefferquote ist das Hauptergebnis für Bewerbungen.
+**Namensnennung ist Pflicht** (CC BY 4.0) und muss im Dashboard stehen: Datenquelle GeoSphere Austria. Falls später Landesdaten dazukommen: "Datenquelle: Land Tirol - data.tirol.gv.at".
 
-## Prüfstände (Evals)
-- **Anomalieerkennung:** künstlich eingebaute Fehler in Daten (Lücken, Sprünge), gemessen: wie viele werden erkannt, wie viele Fehlalarme?
-- **Agent:** Liste von Chaos-Szenarien mit bekannter Ursache, Trefferquote und Begründungsqualität. Ein Teil der Aussagen des Agenten wird gegen die Daten geprüft (erfundene Zahlen = Fehler).
-- **Review:** Muster aus meinen Diff-Reviews (welche Fehler die KI wiederholt macht), siehe `REVIEW-TRAINING.md`.
+### Stufe 2: Mini-Dynatrace
+1. **Telemetrie:** OpenTelemetry-Metriken nach Prometheus. Logs über `kubectl logs`.
+2. **Chaos:** genau 5 Szenarien mit **bekannter Ursache**, als einfache Skripte (zum Beispiel Sammler hängt, Datenbank langsam, Pod stürzt ab, falsche Konfiguration).
+3. **SRE-Agent:** ein Python-Skript mit Ollama und 3 Werkzeugen (Metriken abfragen, Logs lesen, Pod-Status prüfen), nennt eine Ursachenvermutung. Er darf **nur lesen**.
+4. **Prüfstand:** misst, wie oft der Agent die richtige Ursache nennt. Die Trefferquote ist das Hauptergebnis für Bewerbungen.
 
-## Rahmenbedingungen
-- Lokale Entwicklung, kostenlos: Cluster mit kind oder k3d, Docker. Betriebssystem und Zeit pro Woche: **noch offen**, bitte in der ersten Session erfragen und in `LERNSTAND.md` festhalten.
-- Kein Cloud-Betrieb nötig, keine echten Zugangsdaten im Git.
-- Ollama läuft lokal. Die Leistung hängt von meinem Rechner ab (noch offen).
-- Es handelt sich um ein Lernprojekt: Ein einfacher, verstandener Aufbau schlägt einen komplexen, den ich nicht erklären kann.
+**Speicher sparen:** Cluster mit einem Node, kein eigener Log- oder Trace-Speicher, Ollama außerhalb des Clusters und nur während einer Untersuchung.
 
-## Roadmap (grob, ohne Zeitplan)
-1. Teil A des Lernplans: Docker, Cluster, Pod, Deployment, Service, Konfiguration.
-2. Teil B: Sammler, Datenbank, API, Dashboard, Alarme.
-3. Teil C: Telemetrie, API und Controller, Chaos-Szenarien, SRE-Agent, Prüfstand.
-4. Abschluss: Architekturdiagramm, Entscheidungen, Ergebnisse für Bewerbungen.
+### Drei Etappen (jede für sich vorzeigbar)
+1. **Plattform läuft:** Daten werden gesammelt, gespeichert, angezeigt (Module 1 bis 7).
+2. **Ausfälle sind sichtbar:** Metriken, Alarme, 5 Chaos-Szenarien (Module 8, 10, 11, 14, 15).
+3. **Agent mit Trefferquote** (Modul 16), danach Abschlussdokumentation.
 
-Nach Teil A entscheide ich, wie weit ich gehe.
+Geht nach Etappe 2 die Zeit aus, ist das Projekt trotzdem vorzeigbar.
 
-## Offene Fragen und Risiken
-- **Datenzugang:** Anfragelimits und Aktualisierungsintervalle der Quellen prüfen, bevor die Sammler gebaut werden. Ob der Lawinenreport offen abrufbar ist, ist offen.
-- **Datenqualität:** LWD-Daten sind Rohdaten. Plausibilitätsprüfung einplanen.
-- **Haftung und Hinweis:** Die Anwendung ist kein Warndienst. Der amtliche Lawinenlagebericht gilt.
-- **Rechenleistung:** Reicht mein Rechner für Cluster, Datenbank, Monitoring und Ollama gleichzeitig? Im Zweifel Teile nacheinander laufen lassen.
-- **Umfang:** Stufe 2 ist groß. Lieber eine kleine, saubere Version mit Prüfstand als viele halbe Funktionen.
+## 5 Lernziele
+**Hauptziel (Vorrang vor allem anderen):**
+1. KI-geschriebenen Code und YAML **reviewen**: lesen, erklären, prüfen, debuggen, begründet übernehmen, ändern lassen oder verwerfen (`REVIEW-TRAINING.md`, Stufen 1 bis 5).
+2. **Professionell mit KI arbeiten:** Aufgaben klar und klein formulieren, vorher vorhersagen, Beweise verlangen, selbst nachprüfen, Zweitmeinung einholen, wiederkehrende Fehler der KI in Regeln übersetzen.
 
-## Arbeitsregeln
-- Erst das Konzept erklären, dann bauen (siehe `CLAUDE.md`).
-- Ein Branch und ein Review pro Schritt, kein Commit ohne meine Entscheidung (siehe `REVIEW-TRAINING.md`).
-- Architekturentscheidungen als kurze Begründung in `LERNSTAND.md` festhalten.
-- Behaupte nichts als funktionierend, was nicht ausgeführt und belegt wurde.
+**Der Gegenstand, an dem ich das übe:**
+- Kubernetes und Observability: Konzepte, Architektur und Orchestrierung verstehen, nicht Syntax auswendig schreiben.
+- Ein Ergebnis, das ich im Gespräch erklären kann.
 
-## Schritt-Status
-- Noch kein Schritt begonnen. Die Schritt-Prompts in `docs/prompts/` fehlen noch.
+Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
+
+## 6 Rahmenbedingungen
+- **Zeit:** 5 Stunden pro Woche.
+- **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
+- **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
+- **Betrieb:** lokal und kostenlos (Docker, kind oder k3d, Ollama). Keine echten Zugangsdaten im Git.
+- **Repository:** GitHub, zunächst privat, später öffentlich.
+- **Sprache:** Code (Bezeichner, Kommentare) englisch; Commits und Lerndoku deutsch; README beim Veröffentlichen englisch.
+- Lernprojekt: Ein einfacher, verstandener Aufbau schlägt einen komplexen, den ich nicht erklären kann.
+
+## 7 Erfolgskriterien (messbar)
+- **Lernen:** Jedes Modul der drei Etappen hat die Prüffragen bestanden und steht in `LERNSTAND.md`.
+- **Etappen:** Etappe 1 und 2 sind sicher fertig, Etappe 3 ist das Ziel.
+- **Plattform:** läuft auf dem lokalen Cluster, Daten überstehen einen Neustart des Datenbank-Pods, Dashboard zeigt Hinweis und Namensnennung.
+- **Anomalieerkennung:** Mit künstlich eingebauten Fehlern (Lücken, Sprünge) sind Erkennungsrate und Fehlalarme gemessen.
+- **Agent:** 5 Chaos-Szenarien mit bekannter Ursache; Trefferquote und Begründungsqualität sind berichtet. Ein Teil der Aussagen wird gegen die Daten geprüft (erfundene Zahlen = Fehler). Ein Zielwert wird erst nach der ersten Messung festgelegt.
+- **Review (Hauptziel):** Jeder Commit hat einen Protokolleintrag mit Vorhersage und Beweis. Nach je 10 Reviews gibt es eine Mustertabelle (Fehlertyp, wie oft, wie gefunden, neue Regel). In Trainingsrunden ist festgehalten, was ich gefunden und übersehen habe.
+
+## 8 Nicht-Ziele
+- Keine Lawinenwarnung oder eigene Gefahrenbeurteilung.
+- Kein Cloud-Betrieb.
+- Kein Agent, der am System etwas ändert.
+- Keine vielen halben Funktionen: lieber eine kleine, saubere Version mit Prüfstand.
+- Keine weiteren Datenquellen (LWD, Euregio-Lawinenreport, Hydro Online).
+- Kein Helm oder Kustomize (Modul 9), keine API von Hand (Modul 12), kein eigener Controller (Modul 13).
+- Kein eigener Telemetrie-Sammeldienst, kein Abhängigkeitsgraph.
+- Keine Traces vor Abschluss von Etappe 3 (danach erste Erweiterung).
+
+## 9 Risiken
+**Die drei größten:**
+1. **Umfang gegen Zeit:** 13 Module offen. Grobe, nicht gemessene Schätzung: 20 bis 28 Wochen bei 5 h/Woche. Gegenmaßnahme: schlanker Umfang, drei Etappen, nach Etappe 1 Aufwand mit der Schätzung vergleichen.
+2. **Arbeitsspeicher:** Cluster, Datenbank, Monitoring und Ollama gleichzeitig sind bei 15,4 GB voraussichtlich eng; nur kleine Modelle realistisch, das kann die Trefferquote senken. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau (Abschnitt 4), früh messen, Teile nacheinander laufen lassen.
+3. **Datenzugang:** Limits, Intervalle und Schneedaten bei GeoSphere ungeprüft. Gegenmaßnahme: vor dem Sammlerbau prüfen.
+
+**Weitere:**
+- Messdaten können Lücken und Ausreißer haben: Plausibilitätsprüfung einplanen.
+- Haftung: sichtbarer Hinweis "kein Warndienst".
+- Prozessaufwand (Schritte, Module, Review-Protokoll) verbraucht Teile der 5 Stunden.
+- Ohne Traces fehlt ein für Dynatrace wichtiges Gesprächsthema.
+
+## 10 Entscheidungen und offene Fragen
+| Entscheidung (03.12.2026) | Begründung |
+|---|---|
+| Review und professionelles Arbeiten mit KI sind das Hauptziel | Das will ich vor allem lernen; bei Zeitknappheit wird eher Funktionsumfang gekürzt als Review |
+| Schlanker Umfang: eine Datenquelle, Metriken statt voller Telemetrie, kein Controller, drei Etappen | Das Projekt soll fertig werden und bei 15,4 GB RAM laufen |
+| Trefferquote ohne vorab festen Zielwert | Ohne erste Messung wäre ein Zielwert geraten |
+| Repository erst privat, später öffentlich | Veröffentlichen, wenn etwas Vorzeigbares da ist |
+| Code englisch, Commits und Lerndoku deutsch | Code für Bewerbungen lesbar, Lernen in der Muttersprache |
+
+**Offen:**
+- Zeitpunkt der ersten Bewerbung.
+- Datenzugang: Limits, Intervalle, Schneedaten bei GeoSphere.
+- kind oder k3d.
+- Welches Ollama-Modell läuft auf dem Rechner brauchbar?
+- Planungsschritte 1 bis 6 kürzen oder zusammenfassen? (Vorschlag, noch nicht entschieden)
+- `LERNPLAN.md` an den schlanken Umfang anpassen (eigene Änderung).
+
+## 11 Schritt-Status
+Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweilige Schritt läuft.
+
+| Schritt | Status | Ergebnisdatei |
+|---|---|---|
+| 0 | erledigt (03.12.2026) | `docs/project-brief.md` |
+| 1 | offen | – |
+| 2 | offen | – |
+| 3 | offen | – |
+| 4 | offen | – |
+| 5 | offen | – |
+| 6 | offen | – |
+| 7 | offen | – |
+| 8 | offen | – |
+| 9 | offen | – |
+| 10 | offen | – |
+| 11 | offen | – |
