@@ -46,7 +46,7 @@ Kubernetes-Themen dabei: Container, Pod, Deployment, Service, ConfigMap/Secret/N
 **Speicher sparen:** Cluster mit einem Node, kein eigener Log- oder Trace-Speicher, Ollama außerhalb des Clusters und nur während einer Untersuchung.
 
 ### Drei Etappen (jede für sich vorzeigbar)
-1. **Plattform läuft:** Daten werden gesammelt, gespeichert, angezeigt (Module 1 bis 7).
+1. **Plattform läuft:** Daten werden gesammelt, gespeichert, angezeigt (Module 1 bis 7, dazu das Grafana-Dashboard aus Modul 10).
 2. **Ausfälle sind sichtbar:** Metriken, Alarme, 5 Chaos-Szenarien (Module 8, 10, 11, 14, 15).
 3. **Agent mit Trefferquote** (Modul 16), danach Abschlussdokumentation.
 
@@ -117,7 +117,6 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 - kind oder k3d.
 - Welches Ollama-Modell läuft auf dem Rechner brauchbar?
 - Planungsschritte 1 bis 6 kürzen oder zusammenfassen? (Vorschlag, noch nicht entschieden)
-- `LERNPLAN.md` an den schlanken Umfang anpassen (eigene Änderung).
 
 ## 11 Schritt-Status
 Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweilige Schritt läuft.
