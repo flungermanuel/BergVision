@@ -1,4 +1,4 @@
-# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.5, 05.12.2026)
+# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.6, 06.12.2026)
 
 ## 1 Name und Pitch
 **BergVision:** Eine kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird und bei der ein Agent die Ursache gezielt ausgelöster Störungen vermutet.
@@ -69,7 +69,7 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 - **Abbruchregel:** Etappenbudget aufgebraucht → einmal + 10 h; danach Streichliste (`docs/ergebnisse/01-pitch.md`) und Etappe abschließen. Etappe 1 über 65 h → Etappe 3 entfällt.
 - **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
 - **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
-- **Betrieb:** lokal und kostenlos (Docker, kind oder k3d, Ollama). Keine echten Zugangsdaten im Git.
+- **Betrieb:** lokal und kostenlos (Docker, kind, Ollama). Keine echten Zugangsdaten im Git.
 - **Repository:** GitHub, zunächst privat, später öffentlich.
 - **Sprache:** Code (Bezeichner, Kommentare) englisch; Commits und Lerndoku deutsch; README beim Veröffentlichen englisch.
 - Lernprojekt: Ein einfacher, verstandener Aufbau schlägt einen komplexen, den ich nicht erklären kann.
@@ -113,13 +113,15 @@ Geltende, steuernde Entscheidungen. Alle Entscheidungen mit Datum und Begründun
 | E-07 | Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
 | E-08 | MVP: Obergurgl, Temperatur, bis Grafana; geteilt in Wochen-Scheiben 1a–1h (E-11) | Kleinste vorführbare Scheibe; keine Scheibe länger als eine Woche |
 | E-10 | Etappe 3 bis Juni nicht eingeplant, Entscheidung bei M2 | Nur 129 h verfügbar; so bleiben 21 % Puffer |
+| E-15–E-22 | Architektur (`docs/architektur.md`, ADR 0001–0007): kind; PostgreSQL 18; Sammler als CronJob; FastAPI; nur YAML; OTel-Metriken direkt an Prometheus ohne Collector; Agent lokal mit eigener Nur-Lese-Rolle; Grafana per Provisioning ohne Volume | Einfachste Variante, die ich erklären kann; jeder Dienst begründet |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.
 - Schwellen für "unplausibler Sprung" bestätigen (`02-anforderungen.md`, F-10).
-- kind oder k3d.
 - Ollama-Modell (Test Ende Etappe 1).
 - Abgabetermin der Abschlussarbeit (für die Roadmap).
+- Wo die Alarmregel "Station fehlt" läuft (Prometheus oder Grafana), in Scheibe 7.
+- Backlog-Scheiben 6b und 6c zusammenlegen (Folge von ADR 0006), in Schritt 5 oder 6.
 
 ## 11 Schritt-Status
 Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweilige Schritt läuft.
@@ -130,7 +132,7 @@ Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweili
 | 1 | erledigt (03.12.2026) | `docs/ergebnisse/01-pitch.md`, `docs/ergebnisse/01-annahmen.md` |
 | 2 | erledigt (03.12.2026) | `docs/ergebnisse/02-anforderungen.md`, `02-scope.md` |
 | 3 | erledigt (05.12.2026) | `docs/ergebnisse/03-roadmap.md`, `03-backlog.md`, `03-risiken.md` |
-| 4 | offen | – |
+| 4 | erledigt (06.12.2026) | `docs/architektur.md`, `docs/adr/`, `docs/ergebnisse/04-bedrohungsmodell.md` |
 | 5 | offen | – |
 | 6 | offen | – |
 | 7 | offen | – |
