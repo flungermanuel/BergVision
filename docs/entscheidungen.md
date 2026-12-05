@@ -23,3 +23,11 @@ In Firmen heißt so etwas Decision Log oder ADR (Architecture Decision Record).
 | E-12 | 05.12.2026 | Vorhersage-Frage im Diff-Review entfällt bei Planungs- und Doku-Schritten ohne Code oder YAML | Wirkte dort unnatürlich; bei Code und YAML bleibt sie, weil ich dort das Prüfen lerne | Schritt 3 |
 | E-13 | 05.12.2026 | Entscheidungen in dieses Log auslagern; im Brief nur die geltenden | Der Brief muss als Gedächtnis zwischen den Sessions unter 1.500 Wörtern bleiben, sonst wird bei jedem Schritt Wichtiges weggekürzt | Schritt 3 |
 | E-14 | 05.12.2026 | Commits ohne "Co-Authored-By"-Zeile | Meine Entscheidung | Schritt 3 |
+| E-15 | 05.12.2026 | Lokaler Cluster mit kind (ADR 0001) | Offizielles Kubernetes-Projekt mit Standard-Kubernetes; k3d bleibt Ausweg bei Windows-Problemen (T4) | Schritt 4 |
+| E-16 | 05.12.2026 | Datenbank PostgreSQL 18 (ADR 0002) | Ich hatte schon Berührungspunkte; einfaches SQL, `NULL` für fehlende Werte, in Grafana eingebaut | Schritt 4 |
+| E-17 | 05.12.2026 | Sammler als CronJob (ADR 0003) | Ein hängender Lauf blockiert nicht alle folgenden, anders als eine Schleife | Schritt 4 |
+| E-18 | 05.12.2026 | API mit FastAPI (ADR 0004) | Modernes Framework, weniger eigener Code | Schritt 4 |
+| E-19 | 05.12.2026 | Nur YAML-Dateien, kein Helm oder Kustomize (ADR 0005) | Im Diff steht genau, was im Cluster landet; nur eine Umgebung | Schritt 4 |
+| E-20 | 06.12.2026 | OTel-Metriken direkt an Prometheus, ohne Collector; Logs per `kubectl logs`; keine Traces (ADR 0006) | Ein Dienst weniger; die Vorteile des Collectors lohnen sich erst bei vielen Diensten | Schritt 4 |
+| E-21 | 06.12.2026 | Agent als Skript auf dem Laptop, eigene Nur-Lese-Rolle, Modell erst nach dem Ollama-Test (ADR 0007) | Least Privilege: Der Cluster verhindert Änderungen, nicht der Agent | Schritt 4 |
+| E-22 | 06.12.2026 | Grafana-Dashboards und -Datenquellen als Dateien im Git (Provisioning), kein Volume für Grafana | Dashboard überlebt Neustarts und ist im Diff prüfbar | Schritt 4 |
