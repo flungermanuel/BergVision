@@ -7,7 +7,7 @@
 - Ziel: Vollzeit-Einstieg nach dem Studium, Dynatrace Research & Development.
 - Zeitpunkt: Studienende Sommer 2027; bis dahin mindestens Etappe 2 vorzeigbar. Erste Bewerbung noch offen.
 - Leser: Entwickler aus R&D. Soll README mit Architekturbild, Demo, Trefferquote und Review-Protokoll sehen.
-- Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell zum Lernen und Vorzeigen.
+- Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell, an dem ich lerne und das ich in Bewerbungen zeigen kann.
 
 ## 3 Problem und Zielnutzer
 - **Ich als Tourengeher (Skitouren, Freeride):** sehen, wo in Tirol Neuschnee fällt, wie sich Wind und Temperatur entwickeln und wann Bedingungen günstig oder heikel sind.
@@ -67,7 +67,7 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 ## 6 Rahmenbedingungen
 - **Zeit:** im Schnitt 5 Stunden pro Woche, schwankend. Budget bis 27.06.2027: **129 h** (ohne Silvester, Prüfungen Ende Jänner/Anfang Februar). Verplant: Etappe 1 56 h, Etappe 2 39 h, Doku 7 h, Puffer 27 h (21 %); Etappe 3 nach Entscheidung bei M2 (`03-roadmap.md`). Stundenlog getrennt nach Bauen und Prozess.
 - **Abbruchregel:** Etappenbudget aufgebraucht → einmal + 10 h; danach Streichliste (`docs/ergebnisse/01-pitch.md`) und Etappe abschließen. Etappe 1 über 65 h → Etappe 3 entfällt.
-- **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne), 15,4 GB RAM, keine eigene Grafikkarte, 438 GB frei (abgefragt 03.12.2026).
+- **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
 - **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
 - **Betrieb:** lokal und kostenlos (Docker, kind oder k3d, Ollama). Keine echten Zugangsdaten im Git.
 - **Repository:** GitHub, zunächst privat, später öffentlich.
@@ -95,7 +95,7 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 ## 9 Risiken
 **Die drei größten:**
 1. **Umfang gegen Zeit:** Ohne Agent sind schon 102 von 129 h verplant; Etappe 3 passt nicht sicher bis Juni. Gegenmaßnahme: Abbruchregel, Entscheidungspunkte A und M2 (`03-roadmap.md`).
-2. **Arbeitsspeicher:** Bei 15,4 GB voraussichtlich eng; nur kleine Ollama-Modelle realistisch. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau, früh messen (Scheibe 1f), Teile nacheinander laufen lassen.
+2. **Arbeitsspeicher:** Bei 15,4 GB voraussichtlich eng; nur kleine Ollama-Modelle realistisch, das kann die Trefferquote senken. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau, früh messen (Scheibe 1f), Teile nacheinander laufen lassen.
 3. **Datenqualität:** Werte können falsch sein (z. B. 158 cm Ausreißer in Kössen); nur Frühwinter geprüft. Gegenmaßnahme: Regel "unplausibler Sprung".
 
 **Weitere** (vollständig mit Auslösern: `03-risiken.md`):
@@ -103,19 +103,16 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 - Ohne Traces fehlt ein für Dynatrace wichtiges Gesprächsthema.
 
 ## 10 Entscheidungen und offene Fragen
-| Entscheidung (03.12.2026) | Begründung |
-|---|---|
-| Review und professionelles Arbeiten mit KI sind das Hauptziel | Das will ich vor allem lernen; bei Zeitknappheit wird eher Funktionsumfang gekürzt als Review |
-| Schlanker Umfang: eine Datenquelle, Metriken statt voller Telemetrie, kein Controller, drei Etappen | Das Projekt soll fertig werden und bei 15,4 GB RAM laufen |
-| Trefferquote ohne vorab festen Zielwert | Ohne erste Messung wäre ein Zielwert geraten |
-| Repository erst privat, später öffentlich | Veröffentlichen, wenn etwas Vorzeigbares da ist |
-| Code englisch, Commits und Lerndoku deutsch | Code für Bewerbungen lesbar, Lernen in der Muttersprache |
-| Budget in Stunden statt Wochen, je Etappe einmal + 10 h, dann streichen | Meine Zeit schwankt; feste Grenze verhindert ein Endlosprojekt |
-| Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 (Ollama-Test und Budget am Ende von Etappe 1) | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
-| MVP: eine Station (Obergurgl), Temperatur, bis Grafana; Alarme nur in der Oberfläche; 90 Tage Aufbewahrung | Kleinste vorführbare Scheibe; Benachrichtigungen kosten Zeit ohne Lernwert |
-| Stationen: Obergurgl, Umhausen, Neustift/Milders, Seefeld | Nahe am Wunschgebiet (Kühtai, Axamer Lizum haben keine Station), Temperatur und Schnee fast vollständig |
-| Etappe 3 bis Juni nicht eingeplant, Schritte 4–6 in einer Woche (≤ 4 h), Q-09 nur beobachten (05.12.) | Nur 129 h verfügbar; so bleiben 21 % Puffer |
-| MVP geteilt in Wochen-Scheiben 1a–1h (05.12.) | Keine Scheibe länger als eine Woche, jede einzeln vorführbar |
+Geltende, steuernde Entscheidungen. Alle Entscheidungen mit Datum und Begründung: `docs/entscheidungen.md`.
+
+| ID | Entscheidung | Begründung |
+|---|---|---|
+| E-01 | Review und professionelles Arbeiten mit KI sind das Hauptziel | Bei Zeitknappheit wird eher Funktionsumfang gekürzt als Review |
+| E-02 | Schlanker Umfang: eine Datenquelle, Metriken statt voller Telemetrie, kein Controller, drei Etappen | Das Projekt soll fertig werden und bei 15,4 GB RAM laufen |
+| E-06 | Budget in Stunden, je Etappe einmal + 10 h, dann streichen | Meine Zeit schwankt; feste Grenze verhindert ein Endlosprojekt |
+| E-07 | Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
+| E-08 | MVP: Obergurgl, Temperatur, bis Grafana; geteilt in Wochen-Scheiben 1a–1h (E-11) | Kleinste vorführbare Scheibe; keine Scheibe länger als eine Woche |
+| E-10 | Etappe 3 bis Juni nicht eingeplant, Entscheidung bei M2 | Nur 129 h verfügbar; so bleiben 21 % Puffer |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.

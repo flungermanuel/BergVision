@@ -86,5 +86,5 @@ Die Schritte führen das **Projekt**, die Module aus `LERNPLAN.md` bleiben mein 
 - Arbeite auf einem eigenen Branch. Commit-Nachrichten nach Conventional Commits.
 - Passt ein Punkt eines Prompts nicht, schlage vor, ihn mit Begründung zu streichen. Ich bestätige.
 - Behaupte nie, etwas ausgeführt oder geprüft zu haben, was du nicht ausgeführt hast.
-- Keine Entscheidungen ohne Begründung im Brief.
+- Keine Entscheidung ohne Begründung. Neue Entscheidungen hängst du mit Datum und Begründung in `docs/entscheidungen.md` an (nie löschen oder umschreiben); im Brief stehen nur die aktuell geltenden, steuernden.
 - Bei Widersprüchen zwischen Brief und Schritt-Prompt frag mich.
