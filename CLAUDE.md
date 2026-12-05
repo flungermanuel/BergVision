@@ -32,7 +32,7 @@ Der Lernplan steht in `LERNPLAN.md`, mein Fortschritt in `LERNSTAND.md`. Lies be
 
 Ich will lernen, KI-generierten Code zu lesen, zu kontrollieren und daraus die richtigen Schlüsse zu ziehen. Details und Übungen stehen in `REVIEW-TRAINING.md`. Für jede Änderung gilt:
 
-1. **Vorher:** Bevor du etwas änderst, stell mir Konzeptfragen und frag mich, was sich dadurch im System ändern wird (nicht, wie viele Zeilen sich ändern). Warte auf meine Antwort.
+1. **Vorher:** Bevor du etwas änderst, stell mir Konzeptfragen und frag mich, was sich dadurch im System ändern wird (nicht, wie viele Zeilen sich ändern). Warte auf meine Antwort. Ausnahme: Bei Planungs- und Doku-Schritten ohne Code oder YAML entfällt diese Vorhersage-Frage (entschieden 05.12.2026, wirkte dort unnatürlich).
 2. **Überblick zuerst:** Zeig `git diff --stat` und sag, ob der Umfang zur Aufgabe passt.
 3. **Hunk für Hunk:** Geh den Diff Stück für Stück mit mir durch. Erkläre bei jedem Stück: Was ändert sich? Warum? Was könnte dadurch kaputtgehen?
 4. **Alles Unerbetene benennen:** Jede Änderung, um die ich nicht gebeten habe (zusätzliche Dateien, neue Abhängigkeiten, umbenannte Dinge, geänderte Tests), meldest du ausdrücklich, auch wenn sie sinnvoll wirkt.

@@ -1,4 +1,4 @@
-# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.4, 03.12.2026)
+# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.5, 05.12.2026)
 
 ## 1 Name und Pitch
 **BergVision:** Eine kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird und bei der ein Agent die Ursache gezielt ausgelöster Störungen vermutet.
@@ -7,7 +7,7 @@
 - Ziel: Vollzeit-Einstieg nach dem Studium, Dynatrace Research & Development.
 - Zeitpunkt: Studienende Sommer 2027; bis dahin mindestens Etappe 2 vorzeigbar. Erste Bewerbung noch offen.
 - Leser: Entwickler aus R&D. Soll README mit Architekturbild, Demo, Trefferquote und Review-Protokoll sehen.
-- Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell, an dem ich lerne und das ich in Bewerbungen zeigen kann.
+- Dynatrace baut Werkzeuge, die große verteilte Systeme überwachen und per KI die Ursache von Störungen finden. Ich baue dazu ein kleines Modell zum Lernen und Vorzeigen.
 
 ## 3 Problem und Zielnutzer
 - **Ich als Tourengeher (Skitouren, Freeride):** sehen, wo in Tirol Neuschnee fällt, wie sich Wind und Temperatur entwickeln und wann Bedingungen günstig oder heikel sind.
@@ -65,9 +65,9 @@ Geht nach Etappe 2 die Zeit aus, ist das Projekt trotzdem vorzeigbar.
 Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 
 ## 6 Rahmenbedingungen
-- **Zeit:** im Schnitt 5 Stunden pro Woche, schwankend. Budget in Stunden (≈ 150 h bis Ende Juni 2027): Etappe 1 55 h, Etappe 2 40 h, Etappe 3 30 h, Doku 10 h, Puffer 15 h. Stundenlog getrennt nach Bauen und Prozess.
+- **Zeit:** im Schnitt 5 Stunden pro Woche, schwankend. Budget bis 27.06.2027: **129 h** (ohne Silvester, Prüfungen Ende Jänner/Anfang Februar). Verplant: Etappe 1 56 h, Etappe 2 39 h, Doku 7 h, Puffer 27 h (21 %); Etappe 3 nach Entscheidung bei M2 (`03-roadmap.md`). Stundenlog getrennt nach Bauen und Prozess.
 - **Abbruchregel:** Etappenbudget aufgebraucht → einmal + 10 h; danach Streichliste (`docs/ergebnisse/01-pitch.md`) und Etappe abschließen. Etappe 1 über 65 h → Etappe 3 entfällt.
-- **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
+- **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne), 15,4 GB RAM, keine eigene Grafikkarte, 438 GB frei (abgefragt 03.12.2026).
 - **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
 - **Betrieb:** lokal und kostenlos (Docker, kind oder k3d, Ollama). Keine echten Zugangsdaten im Git.
 - **Repository:** GitHub, zunächst privat, später öffentlich.
@@ -94,14 +94,12 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 
 ## 9 Risiken
 **Die drei größten:**
-1. **Umfang gegen Zeit:** 13 Module offen. Grobe, nicht gemessene Schätzung: 20 bis 28 Wochen bei 5 h/Woche. Gegenmaßnahme: schlanker Umfang, drei Etappen, Stundenbudget mit Abbruchregel (Abschnitt 6), nach Etappe 1 Stunden mit dem Budget vergleichen.
-2. **Arbeitsspeicher:** Cluster, Datenbank, Monitoring und Ollama gleichzeitig sind bei 15,4 GB voraussichtlich eng; nur kleine Modelle realistisch, das kann die Trefferquote senken. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau (Abschnitt 4), früh messen, Teile nacheinander laufen lassen.
+1. **Umfang gegen Zeit:** Ohne Agent sind schon 102 von 129 h verplant; Etappe 3 passt nicht sicher bis Juni. Gegenmaßnahme: Abbruchregel, Entscheidungspunkte A und M2 (`03-roadmap.md`).
+2. **Arbeitsspeicher:** Bei 15,4 GB voraussichtlich eng; nur kleine Ollama-Modelle realistisch. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau, früh messen (Scheibe 1f), Teile nacheinander laufen lassen.
 3. **Datenqualität:** Werte können falsch sein (z. B. 158 cm Ausreißer in Kössen); nur Frühwinter geprüft. Gegenmaßnahme: Regel "unplausibler Sprung".
 
-**Weitere:**
-- Messdaten können Lücken und Ausreißer haben: Plausibilitätsprüfung einplanen.
+**Weitere** (vollständig mit Auslösern: `03-risiken.md`):
 - Haftung: sichtbarer Hinweis "kein Warndienst".
-- Prozessaufwand (Schritte, Module, Review-Protokoll) verbraucht Teile der 5 Stunden.
 - Ohne Traces fehlt ein für Dynatrace wichtiges Gesprächsthema.
 
 ## 10 Entscheidungen und offene Fragen
@@ -116,13 +114,15 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 | Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 (Ollama-Test und Budget am Ende von Etappe 1) | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
 | MVP: eine Station (Obergurgl), Temperatur, bis Grafana; Alarme nur in der Oberfläche; 90 Tage Aufbewahrung | Kleinste vorführbare Scheibe; Benachrichtigungen kosten Zeit ohne Lernwert |
 | Stationen: Obergurgl, Umhausen, Neustift/Milders, Seefeld | Nahe am Wunschgebiet (Kühtai, Axamer Lizum haben keine Station), Temperatur und Schnee fast vollständig |
+| Etappe 3 bis Juni nicht eingeplant, Schritte 4–6 in einer Woche (≤ 4 h), Q-09 nur beobachten (05.12.) | Nur 129 h verfügbar; so bleiben 21 % Puffer |
+| MVP geteilt in Wochen-Scheiben 1a–1h (05.12.) | Keine Scheibe länger als eine Woche, jede einzeln vorführbar |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.
 - Schwellen für "unplausibler Sprung" bestätigen (`02-anforderungen.md`, F-10).
 - kind oder k3d.
 - Ollama-Modell (Test Ende Etappe 1).
-- Planungsschritte kürzen? (Vorschlag offen)
+- Abgabetermin der Abschlussarbeit (für die Roadmap).
 
 ## 11 Schritt-Status
 Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweilige Schritt läuft.
@@ -132,7 +132,7 @@ Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweili
 | 0 | erledigt (03.12.2026) | `docs/project-brief.md` |
 | 1 | erledigt (03.12.2026) | `docs/ergebnisse/01-pitch.md`, `docs/ergebnisse/01-annahmen.md` |
 | 2 | erledigt (03.12.2026) | `docs/ergebnisse/02-anforderungen.md`, `02-scope.md` |
-| 3 | offen | – |
+| 3 | erledigt (05.12.2026) | `docs/ergebnisse/03-roadmap.md`, `03-backlog.md`, `03-risiken.md` |
 | 4 | offen | – |
 | 5 | offen | – |
 | 6 | offen | – |
