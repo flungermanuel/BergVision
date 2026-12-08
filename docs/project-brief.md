@@ -1,4 +1,4 @@
-# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.6, 06.12.2026)
+# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.7, 08.12.2026)
 
 ## 1 Name und Pitch
 **BergVision:** Eine kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird und bei der ein Agent die Ursache gezielt ausgelöster Störungen vermutet.
@@ -114,17 +114,17 @@ Geltende, steuernde Entscheidungen. Alle Entscheidungen mit Datum und Begründun
 | E-08 | MVP: Obergurgl, Temperatur, bis Grafana; geteilt in Wochen-Scheiben 1a–1h (E-11) | Kleinste vorführbare Scheibe; keine Scheibe länger als eine Woche |
 | E-10 | Etappe 3 bis Juni nicht eingeplant, Entscheidung bei M2 | Nur 129 h verfügbar; so bleiben 21 % Puffer |
 | E-15–E-22 | Architektur (`docs/architektur.md`, ADR 0001–0007): kind; PostgreSQL 18; Sammler als CronJob; FastAPI; nur YAML; OTel-Metriken direkt an Prometheus ohne Collector; Agent lokal mit eigener Nur-Lese-Rolle; Grafana per Provisioning ohne Volume | Einfachste Variante, die ich erklären kann; jeder Dienst begründet |
+| E-23–E-25 | Detail-Design (`docs/design.md`): 60-min-Fenster holt Lücken nach; Rohwert und Urteil getrennt; Sprung-Schwellen bestätigt | Keine dauerhaften Lücken; Rohwerte exakt prüfbar |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.
-- Schwellen für "unplausibler Sprung" bestätigen (`02-anforderungen.md`, F-10).
 - Ollama-Modell (Test Ende Etappe 1).
 - Abgabetermin der Abschlussarbeit (für die Roadmap).
-- Wo die Alarmregel "Station fehlt" läuft (Prometheus oder Grafana), in Scheibe 7.
-- Backlog-Scheiben 6b und 6c zusammenlegen (Folge von ADR 0006), in Schritt 5 oder 6.
+- Ort der Alarmregeln (Prometheus oder Grafana), in Scheibe 7.
+- Backlog-Scheiben 6b und 6c zusammenlegen (Folge von ADR 0006), in Schritt 6.
 
 ## 11 Schritt-Status
-Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweilige Schritt läuft.
+Prompts: `docs/prompts/`.
 
 | Schritt | Status | Ergebnisdatei |
 |---|---|---|
@@ -133,7 +133,7 @@ Prompts: `docs/prompts/`. Ergebnisdateien werden eingetragen, sobald der jeweili
 | 2 | erledigt (03.12.2026) | `docs/ergebnisse/02-anforderungen.md`, `02-scope.md` |
 | 3 | erledigt (05.12.2026) | `docs/ergebnisse/03-roadmap.md`, `03-backlog.md`, `03-risiken.md` |
 | 4 | erledigt (06.12.2026) | `docs/architektur.md`, `docs/adr/`, `docs/ergebnisse/04-bedrohungsmodell.md` |
-| 5 | offen | – |
+| 5 | erledigt (08.12.2026) | `docs/design.md`, `docs/api/`, `tests/daten/`, `05-traceability.md` |
 | 6 | offen | – |
 | 7 | offen | – |
 | 8 | offen | – |

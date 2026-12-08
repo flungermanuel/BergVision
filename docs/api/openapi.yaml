@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  title: BergVision API
+  version: 0.1.0
+  description: >
+    Read-only API for stored GeoSphere TAWES measurements (F-08, slice 4).
+    Not a warning service. Data source: GeoSphere Austria, CC BY 4.0.
+    Design: docs/design.md, section 4.
+servers:
+  - url: http://localhost:8000
+    description: via kubectl port-forward
+paths:
+  /v1/stations/{station_id}/measurements:
+    get:
+      summary: Measurements of one station in a time range
+      description: >
+        Without from/to the last hour is returned (F-08).
+        The range is at most 7 days. Missing values are null, never 0 (F-03).
+      operationId: getStationMeasurements
+      parameters:
+        - name: station_id
+          in: path
+          required: true
+          description: GeoSphere station id, digits only (B-06)
+          schema:
+            type: string
+            pattern: '^[0-9]{1,8}$'
+          example: '11127'
+        - name: parameter
+          in: query
+          required: false
+          description: Filter by parameter; all parameters if omitted
+          schema:
+            type: string
+            enum: [TL, FF, SCHNEE]
+        - name: from
+          in: query
+          required: false
+          description: Start (inclusive), ISO 8601 with time zone; default now minus 1 hour
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          required: false
+          description: End (inclusive), ISO 8601 with time zone; default now
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Measurements found (list may be empty)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeasurementList'
+              example:
+                station: {station_id: '11127', name: OBERGURGL, altitude_m: 1941.0}
+                from: '2026-12-08T13:10:00Z'
+                to: '2026-12-08T14:00:00Z'
+                attribution: 'Datenquelle: GeoSphere Austria (data.hub.geosphere.at), CC BY 4.0'
+                measurements:
+                  - {parameter: TL, measured_at: '2026-12-08T13:10:00Z', value: -2.6, unit: '°C', quality_flags: []}
+                  - {parameter: SCHNEE, measured_at: '2026-12-08T13:10:00Z', value: null, unit: cm, quality_flags: []}
+        '400':
+          description: Invalid input (bad station_id, parameter, range > 7 days, from after to)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: {code: invalid_parameter, message: 'Range must not exceed 7 days'}
+        '404':
+          description: Station unknown
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: {code: station_not_found, message: 'Station 99999 is unknown'}
+  /healthz:
+    get:
+      summary: Liveness/readiness check (module 8)
+      operationId: health
+      responses:
+        '200':
+          description: API is running
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, const: ok}
+components:
+  schemas:
+    Station:
+      type: object
+      required: [station_id, name]
+      properties:
+        station_id: {type: string, pattern: '^[0-9]{1,8}$'}
+        name: {type: string}
+        altitude_m: {type: [number, 'null']}
+    Measurement:
+      type: object
+      required: [parameter, measured_at, value, unit, quality_flags]
+      properties:
+        parameter: {type: string, enum: [TL, FF, SCHNEE]}
+        measured_at: {type: string, format: date-time, description: UTC}
+        value:
+          type: [number, 'null']
+          description: Raw value as delivered by the source; null = missing
+        unit: {type: string}
+        quality_flags:
+          type: array
+          description: Rules that flagged this value, e.g. jump (from slice 8a)
+          items: {type: string}
+    MeasurementList:
+      type: object
+      required: [station, from, to, attribution, measurements]
+      properties:
+        station: {$ref: '#/components/schemas/Station'}
+        from: {type: string, format: date-time}
+        to: {type: string, format: date-time}
+        attribution: {type: string}
+        measurements:
+          type: array
+          items: {$ref: '#/components/schemas/Measurement'}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [invalid_parameter, station_not_found]
+            message: {type: string}
