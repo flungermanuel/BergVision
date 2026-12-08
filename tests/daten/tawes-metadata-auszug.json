@@ -1,0 +1,85 @@
+{
+ "_hinweis": "Auszug aus /v1/station/current/tawes-v1-10min/metadata, abgerufen 2026-12-08T13:57Z; nur 4 Stationen und 3 Parameter, Felder unveraendert",
+ "title": "TAWES",
+ "frequency": "10min",
+ "time": "2026-12-08T13:50+00:00",
+ "id_type": "Synop",
+ "parameters": [
+  {
+   "name": "FF",
+   "long_name": "Windgeschwindigkeit",
+   "desc": "Windgeschwindigkeit Ã¼ber 10 Minuten",
+   "unit": "m/s"
+  },
+  {
+   "name": "SCHNEE",
+   "long_name": "SchneehÃ¶he",
+   "desc": "GesamtschneehÃ¶he 10 Minuten aus Schneepegelmessung",
+   "unit": "cm"
+  },
+  {
+   "name": "TL",
+   "long_name": "Lufttemperatur",
+   "desc": "Lufttemperatur 10 Minuten",
+   "unit": "Â°C"
+  }
+ ],
+ "stations": [
+  {
+   "type": "INDIVIDUAL",
+   "id": "11324",
+   "name": "NEUSTIFT/MILDERS",
+   "state": "Tirol",
+   "lat": 47.10277777777778,
+   "lon": 11.291944444444445,
+   "altitude": 1007.0,
+   "valid_from": "2004-10-21T00:00:00",
+   "valid_to": "2027-12-08T13:56:41",
+   "has_sunshine": false,
+   "has_global_radiation": false,
+   "is_active": true
+  },
+  {
+   "type": "INDIVIDUAL",
+   "id": "11127",
+   "name": "OBERGURGL",
+   "state": "Tirol",
+   "lat": 46.86694444444444,
+   "lon": 11.024444444444445,
+   "altitude": 1941.0,
+   "valid_from": "1982-02-26T00:00:00",
+   "valid_to": "2027-12-08T13:56:41",
+   "has_sunshine": false,
+   "has_global_radiation": false,
+   "is_active": true
+  },
+  {
+   "type": "INDIVIDUAL",
+   "id": "11119",
+   "name": "SEEFELD",
+   "state": "Tirol",
+   "lat": 47.32472222222223,
+   "lon": 11.175555555555555,
+   "altitude": 1182.0,
+   "valid_from": "1997-06-11T00:00:00",
+   "valid_to": "2027-12-08T13:56:41",
+   "has_sunshine": false,
+   "has_global_radiation": false,
+   "is_active": true
+  },
+  {
+   "type": "INDIVIDUAL",
+   "id": "11117",
+   "name": "UMHAUSEN",
+   "state": "Tirol",
+   "lat": 47.13916666666667,
+   "lon": 10.928888888888888,
+   "altitude": 1035.0,
+   "valid_from": "2003-07-04T00:00:00",
+   "valid_to": "2027-12-08T13:56:41",
+   "has_sunshine": false,
+   "has_global_radiation": false,
+   "is_active": true
+  }
+ ]
+}
