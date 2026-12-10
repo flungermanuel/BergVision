@@ -1,0 +1,4 @@
+# Everything stays out of the image except what the Dockerfile needs (src/)
+*
+!src/
+**/__pycache__
