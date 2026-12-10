@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets and local settings: never commit (only *.example files)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig*
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
