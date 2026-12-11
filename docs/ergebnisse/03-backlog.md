@@ -8,13 +8,13 @@ Das Backlog ist die geordnete Liste aller Scheiben. Oben steht, was zuerst gebau
 - **Risiko:** hoch / mittel / niedrig, dahinter die Risiko-ID aus `03-risiken.md`.
 - **Woche:** aus `03-roadmap.md`.
 
-**Änderung gegenüber `02-scope.md`:** Scheibe 1 (MVP) war rund 37 h groß, also etwa 7 Wochen. Sie ist jetzt in 8 Wochen-Scheiben 1a bis 1h geteilt (am 05.12.2026 bestätigt). Scheibe 6 ist in 6a bis 6c geteilt, 8 in 8a und 8b, 9 in 9a und 9b, aus demselben Grund. Das MVP ist erst mit 1h vollständig; jede Teilscheibe davor ist trotzdem einzeln vorführbar.
+**Änderung gegenüber `02-scope.md`:** Scheibe 1 (MVP) war rund 37 h groß, also etwa 7 Wochen. Sie ist jetzt in 8 Wochen-Scheiben 1a bis 1h geteilt (am 05.12.2026 bestätigt). Scheibe 6 ist in 6a und 6b geteilt (6c am 11.12.2026 in 6b aufgegangen, E-28), 8 in 8a und 8b, 9 in 9a und 9b, aus demselben Grund. Das MVP ist erst mit 1h vollständig; jede Teilscheibe davor ist trotzdem einzeln vorführbar.
 
 ## Backlog
 | ID | Scheibe (vorführbar als …) | Anforderungen | Module | Risiko | Aufwand | Woche | Status |
 |---|---|---|---|---|---|---|---|
 | P3 | Roadmap, Backlog, Risiken | – | – | niedrig | 2 h | W0 | erledigt (05.12.2026) |
-| P4-6 | Planungsschritte 4 bis 6, gekürzt | – | – | niedrig (O3) | 4 h | W1 | offen |
+| P4-6 | Planungsschritte 4 bis 6, gekürzt | – | – | niedrig (O3) | 4 h | W1 | erledigt (11.12.2026) |
 | 1a | Cluster mit einem Node läuft: `kubectl get nodes` zeigt genau einen Node | R-05 | 1 | **hoch** (T4) | 4 h | W2 | offen |
 | 1b | Sammler-Image läuft einmal als Pod, holt die Temperatur von Obergurgl und schreibt sie ins Log; `null` wird als "fehlend" erkannt; bei 429 kein zweiter Versuch | F-01 (Abruf), F-03, R-03, R-04 | 2 (Modul 0 als Grundlage) | **hoch** (T2) | 5 h | W3 | offen |
 | 1c | Grafana läuft als Deployment, per Port-Forward im Browser; Startseite zeigt Hinweis "kein Warndienst" und Namensnennung | R-01, R-02 | 3, 10 (Grafana-Teil) | mittel (T4) | 5 h | W5 | offen |
@@ -29,8 +29,7 @@ Das Backlog ist die geordnete Liste aller Scheiben. Oben steht, was zuerst gebau
 | 3 | Schneehöhe für die 4 Stationen; "keine Daten" statt 0 | F-07 | – | niedrig (T2) | 2 h | W16 | offen |
 | OT | Ollama-Test: kleines Modell auf meinem Rechner, Antwortzeit und RAM notiert | (Vorbereitung Q-08) | – | **hoch** (T3) | 2 h | W17 | offen |
 | 6a | Sammler und Datenbank haben Ressourcen-Grenzen und Gesundheitsprüfungen; Bruch: zu kleines Speicherlimit → OOMKilled sichtbar | (Grundlage F-12) | 8 | mittel | 5 h | W18 | offen |
-| 6b | Prometheus läuft; Sammler meldet Erfolg/Fehler und Zeit des letzten Erfolgs; Fehlerzähler steigt nach absichtlichem Fehler | F-12 | 10 (Prometheus-Teil) | mittel (T1) | 5 h | W19 | offen |
-| 6c | Sammler-Metriken über OpenTelemetry statt direkt | F-20 | 14 | mittel | 5 h | W20 | offen |
+| 6b | Prometheus läuft; Sammler meldet per OpenTelemetry Erfolg/Fehler und Zeit des letzten Erfolgs; Fehlerzähler steigt nach absichtlichem Fehler | F-12, F-20 | 10 (Prometheus-Teil), 14 | mittel (T1) | 8 h | W19–W20 | offen |
 | 7 | Alarm "Station fehlt" in der Oberfläche, 30 bis 40 min nach dem letzten Wert | F-09, F-11, Q-05 | 11 | mittel | 5 h | W21 | offen |
 | 8a | Regel "unplausibler Sprung": Testsprung +8 °C alarmiert, +3 °C nicht | F-10 | 11 | niedrig | 5 h | W23 | offen |
 | 8b | Testdatensatz (≥ 10 Sprünge, ≥ 10 Lücken), Bericht "erkannt X von Y", Fehlalarme pro Woche | Q-06 | 11 | mittel | 5 h | W24 | offen |

@@ -35,10 +35,10 @@ Zeitraum: 05.12.2026 bis 27.06.2027 (Woche 0 plus 29 Wochen, Montag bis Sonntag)
 | Block | Geschätzt (nicht gemessen) |
 |---|---|
 | Etappe 1: Schritt 3 (2 h), Schritte 4–6 (4 h), MVP 1a–1h (37 h), Scheiben 2–5 und Ollama-Test (13 h) | 56 h |
-| Etappe 2: Scheiben 6a–9b | 39 h |
+| Etappe 2: Scheiben 6a–9b (seit 11.12.2026: 6b und 6c zusammen 8 h, E-28) | 37 h |
 | Doku (README englisch, Architekturbild) | 7 h |
-| **Verplant** | **102 h** |
-| **Puffer** (129 − 102) | **27 h = 21 %** |
+| **Verplant** | **100 h** |
+| **Puffer** (129 − 100) | **29 h = 22 %** |
 
 Der Puffer liegt in den Wochen W7, W17 (teilweise), W22, W28 (teilweise), W29 und im Spielraum innerhalb der Wochen.
 
@@ -67,8 +67,8 @@ Der Puffer liegt in den Wochen W7, W17 (teilweise), W22, W28 (teilweise), W29 un
 | W16 | 22.03. | Aufbewahrung 90 Tage, Schneehöhe | 5, 3 |
 | W17 | 29.03. | Ollama-Test, Stundenvergleich; Rest Puffer | → **M2 Etappe 1** |
 | W18 | 05.04. | Ressourcen und Gesundheitsprüfungen | 6a |
-| W19 | 12.04. | Sammler-Metriken in Prometheus | 6b |
-| W20 | 19.04. | OpenTelemetry-Metriken | 6c |
+| W19 | 12.04. | Prometheus läuft im Cluster | 6b (Teil 1) |
+| W20 | 19.04. | Sammler-Metriken per OpenTelemetry in Prometheus | 6b (Teil 2) |
 | W21 | 26.04. | Alarm "Station fehlt" | 7 |
 | W22 | 03.05. | Puffer | – |
 | W23 | 10.05. | Regel "unplausibler Sprung" | 8a |

@@ -88,3 +88,17 @@ Die Schritte führen das **Projekt**, die Module aus `LERNPLAN.md` bleiben mein 
 - Behaupte nie, etwas ausgeführt oder geprüft zu haben, was du nicht ausgeführt hast.
 - Keine Entscheidung ohne Begründung. Neue Entscheidungen hängst du mit Datum und Begründung in `docs/entscheidungen.md` an (nie löschen oder umschreiben); im Brief stehen nur die aktuell geltenden, steuernden.
 - Bei Widersprüchen zwischen Brief und Schritt-Prompt frag mich.
+
+## Projektbefehle
+Im Projektordner, PowerShell. Versionen: uv 0.13.13, Python 3.12, kind 0.33.0, Kubernetes 1.37.0.
+
+| Zweck | Befehl |
+|---|---|
+| Umgebung einrichten (nach Verschieben des Ordners vorher `uv venv --clear`) | `uv sync` |
+| Tests | `uv run pytest` |
+| Lint | `uv run ruff check .` |
+| Formatieren / nur prüfen | `uv run ruff format .` / `uv run ruff format --check .` |
+| Image bauen | `docker build -t bergvision-collector:0.1.0 .` |
+| Cluster erstellen / löschen | `kind create cluster --config cluster/kind-config.yaml` / `kind delete cluster --name bergvision` |
+| Image in den Cluster laden (ab Scheibe 1b, noch nicht erprobt) | `kind load docker-image bergvision-collector:0.1.0 --name bergvision` |
+| Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |
