@@ -1,4 +1,4 @@
-# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.7, 08.12.2026)
+# Projektbrief: Berg-Datenplattform und Mini-Dynatrace (v1.8, 11.12.2026)
 
 ## 1 Name und Pitch
 **BergVision:** Eine kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird und bei der ein Agent die Ursache gezielt ausgelöster Störungen vermutet.
@@ -65,7 +65,7 @@ Geht nach Etappe 2 die Zeit aus, ist das Projekt trotzdem vorzeigbar.
 Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 
 ## 6 Rahmenbedingungen
-- **Zeit:** im Schnitt 5 Stunden pro Woche, schwankend. Budget bis 27.06.2027: **129 h** (ohne Silvester, Prüfungen Ende Jänner/Anfang Februar). Verplant: Etappe 1 56 h, Etappe 2 39 h, Doku 7 h, Puffer 27 h (21 %); Etappe 3 nach Entscheidung bei M2 (`03-roadmap.md`). Stundenlog getrennt nach Bauen und Prozess.
+- **Zeit:** im Schnitt 5 Stunden pro Woche, schwankend. Budget bis 27.06.2027: **129 h** (ohne Silvester, Prüfungen Ende Jänner/Anfang Februar). Verplant: Etappe 1 56 h, Etappe 2 37 h, Doku 7 h, Puffer 29 h (22 %); Etappe 3 nach Entscheidung bei M2 (`03-roadmap.md`). Stundenlog getrennt nach Bauen und Prozess.
 - **Abbruchregel:** Etappenbudget aufgebraucht → einmal + 10 h; danach Streichliste (`docs/ergebnisse/01-pitch.md`) und Etappe abschließen. Etappe 1 über 65 h → Etappe 3 entfällt.
 - **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
 - **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
@@ -94,8 +94,8 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 
 ## 9 Risiken
 **Die drei größten:**
-1. **Umfang gegen Zeit:** Ohne Agent sind schon 102 von 129 h verplant; Etappe 3 passt nicht sicher bis Juni. Gegenmaßnahme: Abbruchregel, Entscheidungspunkte A und M2 (`03-roadmap.md`).
-2. **Arbeitsspeicher:** Bei 15,4 GB voraussichtlich eng; nur kleine Ollama-Modelle realistisch, das kann die Trefferquote senken. Nicht gemessen. Gegenmaßnahme: schlanker Aufbau, früh messen (Scheibe 1f), Teile nacheinander laufen lassen.
+1. **Umfang gegen Zeit:** Ohne Agent sind schon 100 von 129 h verplant; Etappe 3 passt nicht sicher bis Juni. Gegenmaßnahme: Abbruchregel, Entscheidungspunkte A und M2 (`03-roadmap.md`).
+2. **Arbeitsspeicher:** Bei 15,4 GB voraussichtlich eng, Docker darf nur 7,4 GB; nur kleine Ollama-Modelle realistisch, das kann die Trefferquote senken. Gegenmaßnahme: schlanker Aufbau, früh messen (Scheibe 1f), Teile nacheinander laufen lassen.
 3. **Datenqualität:** Werte können falsch sein (z. B. 158 cm Ausreißer in Kössen); nur Frühwinter geprüft. Gegenmaßnahme: Regel "unplausibler Sprung".
 
 **Weitere** (vollständig mit Auslösern: `03-risiken.md`):
@@ -112,16 +112,16 @@ Geltende, steuernde Entscheidungen. Alle Entscheidungen mit Datum und Begründun
 | E-06 | Budget in Stunden, je Etappe einmal + 10 h, dann streichen | Meine Zeit schwankt; feste Grenze verhindert ein Endlosprojekt |
 | E-07 | Go Stufe 1, Go Etappe 2, bedingtes Go Etappe 3 | Stufe 1 und Etappe 2 tragen allein; der Agent ist das größte Risiko |
 | E-08 | MVP: Obergurgl, Temperatur, bis Grafana; geteilt in Wochen-Scheiben 1a–1h (E-11) | Kleinste vorführbare Scheibe; keine Scheibe länger als eine Woche |
-| E-10 | Etappe 3 bis Juni nicht eingeplant, Entscheidung bei M2 | Nur 129 h verfügbar; so bleiben 21 % Puffer |
+| E-10 | Etappe 3 bis Juni nicht eingeplant, Entscheidung bei M2 | Nur 129 h verfügbar; so bleibt Puffer |
 | E-15–E-22 | Architektur (`docs/architektur.md`, ADR 0001–0007): kind; PostgreSQL 18; Sammler als CronJob; FastAPI; nur YAML; OTel-Metriken direkt an Prometheus ohne Collector; Agent lokal mit eigener Nur-Lese-Rolle; Grafana per Provisioning ohne Volume | Einfachste Variante, die ich erklären kann; jeder Dienst begründet |
 | E-23–E-25 | Detail-Design (`docs/design.md`): 60-min-Fenster holt Lücken nach; Rohwert und Urteil getrennt; Sprung-Schwellen bestätigt | Keine dauerhaften Lücken; Rohwerte exakt prüfbar |
+| E-27 | uv, Python 3.12, CI, MIT | Überall dieselben Versionen |
 
 **Offen:**
 - Zeitpunkt der ersten Bewerbung.
 - Ollama-Modell (Test Ende Etappe 1).
 - Abgabetermin der Abschlussarbeit (für die Roadmap).
 - Ort der Alarmregeln (Prometheus oder Grafana), in Scheibe 7.
-- Backlog-Scheiben 6b und 6c zusammenlegen (Folge von ADR 0006), in Schritt 6.
 
 ## 11 Schritt-Status
 Prompts: `docs/prompts/`.
@@ -134,7 +134,7 @@ Prompts: `docs/prompts/`.
 | 3 | erledigt (05.12.2026) | `docs/ergebnisse/03-roadmap.md`, `03-backlog.md`, `03-risiken.md` |
 | 4 | erledigt (06.12.2026) | `docs/architektur.md`, `docs/adr/`, `docs/ergebnisse/04-bedrohungsmodell.md` |
 | 5 | erledigt (08.12.2026) | `docs/design.md`, `docs/api/`, `tests/daten/`, `05-traceability.md` |
-| 6 | offen | – |
+| 6 | erledigt (11.12.2026) | `docs/ergebnisse/06-setup-checkliste.md` |
 | 7 | offen | – |
 | 8 | offen | – |
 | 9 | offen | – |
