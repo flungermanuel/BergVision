@@ -34,7 +34,22 @@ spec:
                 secretKeyRef:
                   name: grafana-admin
                   key: password
+            # Anyone who reaches Grafana may look, but not change anything.
+            - name: GF_AUTH_ANONYMOUS_ENABLED
+              value: "true"
+            - name: GF_AUTH_ANONYMOUS_ORG_ROLE
+              value: Viewer
+            - name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
+              value: /etc/grafana/startseite/startseite.json
+          volumeMounts:
+            - name: startseite
+              mountPath: /etc/grafana/startseite
+              readOnly: true
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
+      volumes:
+        - name: startseite
+          configMap:
+            name: grafana-startseite
