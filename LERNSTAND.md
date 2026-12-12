@@ -8,6 +8,7 @@
 | Modul | Status | Unsicher bei | Wichtigste Entscheidung (1-2 Sätze) |
 |---|---|---|---|
 | 0 Container und Docker | erledigt (02.12.2026) | `-v`-Syntax (Quelle:Ziel), Image-Tag exakt tippen (`0.1` nicht `01`), Vorhersage vor dem Ausführen schreiben | Sammler wird als Image mit fester Version (`python:3.12-slim`, nie `latest`) gebaut. Daten gehören nie in den Container, sondern in ein Volume, weil Container beim Löschen alles verlieren. |
+| 1 Was ist Kubernetes | erledigt (12.12.2026) | Node ist ein Rechner, keine Messstation; `Ready` heißt nicht, dass alle Pods bereit sind (`kubectl get pods -A`, Spalte `READY`); `RESTARTS` zählt Neustarts, nicht Pods; Control Plane ist die ganze Steuerebene, den Node wählt der Scheduler | Lokaler kind-Cluster mit genau einem Node. Das spart RAM und reicht, um die Konzepte zu lernen. |
 
 
 ## Arbeitsweise (ab 03.12.2026)
@@ -20,6 +21,7 @@
 |---|---|---|
 | 2 Anforderungen und Scope | erledigt (03.12.2026) | MVP: Obergurgl, nur Temperatur, bis Grafana. Stationen für Scheiben 2 und 3: Obergurgl, Umhausen, Neustift/Milders, Seefeld. Nebenbei vorab verstanden (Module noch nicht abgeschlossen): Cluster, Soll gegen Ist, Pod wird neu gestartet, Daten überleben nur im Volume. |
 | 6 Setup | erledigt (11.12.2026) | Gerüst steht (uv, pytest, ruff, Dockerfile ohne root, kind-Datei, CI, Secret-Scan). Befehle in `CLAUDE.md`, Beweise in `docs/ergebnisse/06-setup-checkliste.md`. Vorab verstanden (Module noch nicht abgeschlossen): virtuelle Umgebung, Node = Docker-Container, Image liegt nicht automatisch im Cluster, CI läuft erst nach dem Push. |
+| 7 Implementierung | offen | Scheibe 1a fertig (12.12.2026): Cluster mit einem Node. Geübt: Node-Container stoppen und starten, `coredns`-Pod löschen (Ersatz mit neuem Namen). |
 
 ## Stundenlog
 Getrennt nach Bauen und Prozess (Planung, Review, Doku). Zählt für die Abbruchregel im Brief.
