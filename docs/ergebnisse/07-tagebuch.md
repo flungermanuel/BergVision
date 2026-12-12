@@ -10,3 +10,8 @@ Drei Zeilen pro Scheibe: was, warum, gelernt.
 - **Was:** Der Sammler holt die Temperatur von Obergurgl und schreibt sie ins Log; Image 0.2.0 per `kind load`, Pod aus `k8s/collector-pod.yaml`. Gebrochen mit falschem Image-Namen.
 - **Warum:** Erster echter Messwert, und zeigt früh, ob die Quelle so liefert wie erwartet (T2).
 - **Gelernt:** Ein einzelner Pod wird nicht ersetzt. Der Node hat ein eigenes Image-Lager. Der neueste Wert kann beim Abruf noch fehlen.
+
+## 1c: Grafana mit Pflichthinweisen (12.12.2026)
+- **Was:** Grafana 13.4.0 als Deployment, Startseite aus einer ConfigMap, Ansehen ohne Login. Gebrochen durch Löschen der ConfigMap; skaliert und zurückgerollt.
+- **Warum:** Die Hinweise "Kein Warndienst" und die Namensnennung sind Pflicht und stehen jetzt früh.
+- **Gelernt:** Ein laufender Pod behält seine Datei, ein neuer startet ohne die ConfigMap nicht. `apply` überschreibt Änderungen von Hand. `1/1` heißt ohne Gesundheitsprüfung nur, dass der Container läuft.

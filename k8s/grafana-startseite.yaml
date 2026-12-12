@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-startseite
+  namespace: default
+  labels:
+    app: grafana
+data:
+  # Becomes the file startseite.json inside the Grafana pod.
+  startseite.json: |
+    {
+      "uid": "bergvision",
+      "title": "BergVision",
+      "panels": [
+        {
+          "id": 1,
+          "type": "text",
+          "title": "",
+          "gridPos": { "x": 0, "y": 0, "w": 24, "h": 5 },
+          "options": {
+            "mode": "markdown",
+            "content": "**Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**\n\nDatenquelle: GeoSphere Austria (data.hub.geosphere.at), Lizenz CC BY 4.0."
+          }
+        }
+      ]
+    }

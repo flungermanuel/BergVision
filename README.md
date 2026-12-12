@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur von Obergurgl und schreibt sie ins Log. Gespeichert wird noch nichts.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur von Obergurgl und schreibt sie ins Log. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Gespeichert wird noch nichts.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
@@ -21,6 +21,22 @@ Voraussetzungen: Docker Desktop, [uv](https://docs.astral.sh/uv/), kind, kubectl
 | Sammler-Pod entfernen | `kubectl delete -f k8s/collector-pod.yaml` |
 | Cluster löschen | `kind delete cluster --name bergvision` |
 | Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |
+
+## Grafana
+
+Vor dem ersten Start einmal ein eigenes Admin-Passwort als Secret anlegen (es steht nie im Git):
+
+```powershell
+kubectl create secret generic grafana-admin --from-literal="password=$(Read-Host -MaskInput 'Neues Grafana-Passwort')"
+```
+
+| Zweck | Befehl |
+|---|---|
+| Starten | `kubectl apply -f k8s/grafana-startseite.yaml -f k8s/grafana.yaml` |
+| Tunnel öffnen, dann `http://localhost:3000` | `kubectl port-forward deployment/grafana 3000:3000` |
+| Entfernen | `kubectl delete -f k8s/grafana.yaml -f k8s/grafana-startseite.yaml` |
+
+Der Pod zeigt schon `1/1`, bevor Grafana Verbindungen annimmt. Bricht der Tunnel mit `connection refused` ab, etwa eine halbe Minute warten.
 
 ## Lizenzen
 
