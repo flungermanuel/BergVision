@@ -14,7 +14,7 @@ Diese Liste ist das Gedächtnis von Schritt 7. Nach jeder Phase trage ich hier e
 | Scheibe | Anforderungs-IDs | Akzeptanzkriterien (Kurzform) | Module | MVP | Risiko | Phase | Status |
 |---|---|---|---|---|---|---|---|
 | 1a | R-05 | `kubectl get nodes` zeigt genau einen Node im Zustand `Ready`; keine Cloud-Ressourcen | 1 | ja | **hoch** (T4) | 9 | fertig (12.12.2026) |
-| 1b | F-01 (Abruf), F-03, R-03, R-04 | Sammler-Image läuft einmal als Pod und schreibt die Temperatur von Obergurgl ins Log; Test mit `null`: "fehlend", nicht 0; Test mit simulierter 429: kein zweiter Versuch; Code ruft nur `dataset.api.hub.geosphere.at` auf | 2 (Modul 0 als Grundlage) | ja | **hoch** (T2) | – | offen |
+| 1b | F-01 (Abruf), F-03, R-03, R-04 | Sammler-Image läuft einmal als Pod und schreibt die Temperatur von Obergurgl ins Log; Test mit `null`: "fehlend", nicht 0; Test mit simulierter 429: kein zweiter Versuch; Code ruft nur `dataset.api.hub.geosphere.at` auf | 2 (Modul 0 als Grundlage) | ja | **hoch** (T2) | 9 | fertig (12.12.2026) |
 | 1c | R-01, R-02 | Grafana läuft als Deployment, per Port-Forward im Browser; Startseite zeigt ohne Scrollen den Hinweis "Kein Warndienst …" und "Datenquelle: GeoSphere Austria" (Wortlaut vorher in GEO-TAWES nachlesen) | 3, 10 (Grafana) | ja | mittel (T4) | – | offen |
 | 1d | F-02 | Datenbank läuft (noch ohne Volume) hinter einem Service; Sammler-Pod schreibt einen Wert über den Service-Namen; 3 zufällige Werte stimmen mit der API-Antwort überein | 4 | ja | **hoch** (T5) | – | offen |
 | 1e | R-06 | Namespace `plattform`; Station als ConfigMap, Datenbank-Passwort als Secret mit erkennbarem Beispielwert; Secret-Scan ohne Fund | 5 | ja | niedrig | – | offen |
@@ -45,4 +45,6 @@ Einzige Abweichung von "riskant zuerst": 1c (Grafana, mittel) steht vor 1d (Date
 ## Zwischenstand
 - Gerüst aus Schritt 6 vorhanden: Python-Gerüst, Dockerfile ohne root, `kind-config.yaml`, CI, Secret-Scan.
 - Scheibe 1a ist fertig: Cluster läuft, R-05 belegt, Modul 1 bestanden. Zurückrollen: `kind delete cluster --name bergvision`.
-- Nächste Scheibe: 1b (Sammler läuft einmal als Pod), dazu Modul 2.
+- Scheibe 1b ist fertig: Sammler läuft als Pod und schreibt Temperaturen ins Log, Modul 2 bestanden. Zurückrollen: `kubectl delete -f k8s/collector-pod.yaml`.
+- Nächste Scheibe: 1c (Grafana mit Hinweis und Namensnennung), dazu Modul 3.
+- Fund aus 1b (12.12.2026), vor 1d klären: Um 18:11 UTC stand der Wert für 18:10 noch auf `null`. Kommt er später, bliebe nach Regel S-3 (`ON CONFLICT DO NOTHING`) trotzdem `NULL` gespeichert. Ob er nachkommt, ist noch nicht geprüft.
