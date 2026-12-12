@@ -1,0 +1,48 @@
+# Schritt 7: Scheibenliste und Zwischenstand (11.12.2026)
+
+## Was steht hier und wozu?
+Diese Liste ist das Gedächtnis von Schritt 7. Nach jeder Phase trage ich hier ein, wo eine Scheibe steht. So kann eine neue Session an der richtigen Stelle weitermachen.
+
+- **Quelle:** `03-backlog.md` (Reihenfolge, Aufwand, Risiko), `02-anforderungen.md` (Akzeptanzkriterien).
+- **Phasen** (aus `docs/prompts/07-implementierung.md`): 0 Ankommen, 1 Verstehen, 2 Planen, 3-6 Schleife pro Teilschritt (Test, Umsetzen, Beweisen, Review), 7 Ausrollen, 8 Brechen, 9 Abschließen.
+- **Phase-Spalte:** letzte abgeschlossene Phase. `–` heißt: noch nicht begonnen.
+- **Status:** offen / angefangen / fertig. Schritt 7 ist erst "erledigt", wenn alle MVP-Scheiben "fertig" sind.
+- **Reihenfolge:** riskante Scheiben zuerst (Risiko-ID aus `03-risiken.md`), soweit eine Scheibe nicht die vorherige braucht.
+
+## Scheiben
+
+| Scheibe | Anforderungs-IDs | Akzeptanzkriterien (Kurzform) | Module | MVP | Risiko | Phase | Status |
+|---|---|---|---|---|---|---|---|
+| 1a | R-05 | `kubectl get nodes` zeigt genau einen Node im Zustand `Ready`; keine Cloud-Ressourcen | 1 | ja | **hoch** (T4) | 9 | fertig (12.12.2026) |
+| 1b | F-01 (Abruf), F-03, R-03, R-04 | Sammler-Image läuft einmal als Pod und schreibt die Temperatur von Obergurgl ins Log; Test mit `null`: "fehlend", nicht 0; Test mit simulierter 429: kein zweiter Versuch; Code ruft nur `dataset.api.hub.geosphere.at` auf | 2 (Modul 0 als Grundlage) | ja | **hoch** (T2) | – | offen |
+| 1c | R-01, R-02 | Grafana läuft als Deployment, per Port-Forward im Browser; Startseite zeigt ohne Scrollen den Hinweis "Kein Warndienst …" und "Datenquelle: GeoSphere Austria" (Wortlaut vorher in GEO-TAWES nachlesen) | 3, 10 (Grafana) | ja | mittel (T4) | – | offen |
+| 1d | F-02 | Datenbank läuft (noch ohne Volume) hinter einem Service; Sammler-Pod schreibt einen Wert über den Service-Namen; 3 zufällige Werte stimmen mit der API-Antwort überein | 4 | ja | **hoch** (T5) | – | offen |
+| 1e | R-06 | Namespace `plattform`; Station als ConfigMap, Datenbank-Passwort als Secret mit erkennbarem Beispielwert; Secret-Scan ohne Fund | 5 | ja | niedrig | – | offen |
+| 1f | Q-03 | Datenbank als StatefulSet mit Volume: Werte zählen, Pod löschen, nach Neustart gleiche Anzahl; RAM mit `docker stats` notiert | 6 | ja | mittel (T1) | – | offen |
+| 1g | F-01, F-02, Q-02, R-03 | Sammler als CronJob alle 10 min: nach 60 min 6 Abrufe im Log, mindestens 5 neue Werte; Quelle 30 min unerreichbar: Anzahl Werte bleibt, danach neuer Wert in höchstens 20 min; höchstens 12 Anfragen pro Stunde | 7 | ja | mittel (T2) | – | offen |
+| 1h | F-04, Q-01, R-01, R-02 | Grafana liest aus der Datenbank: Temperaturverlauf der letzten 24 h; 3 Werte stimmen mit der Datenbank überein; neuester Wert höchstens 30 min alt (3 Stichproben an verschiedenen Tagen) → **MVP fertig** | 10 (Grafana) | ja | mittel (T5) | – | offen |
+| 2 | F-05, F-06 | 4 Stationen, Temperatur und Wind in einer Anfrage (1 Anfrage pro Lauf); neue Station nur per Konfiguration, kein neues Image | 5, 7 (Wiederholung) | nein | niedrig | – | offen |
+| 4 | F-08 | API: letzte Werte einer Station als JSON; unbekannte ID gibt 404 | 3, 4 (Wiederholung) | nein | mittel | – | offen |
+| 5 | Q-04 | Aufbewahrung 90 Tage; künstlich eingefügter, 91 Tage alter Wert ist nach der Aufräumung weg | 6 (Wiederholung) | nein | niedrig | – | offen |
+| 3 | F-07 | Schneehöhe für 4 Stationen; Stationen ohne Schneehöhe zeigen "keine Daten", nicht 0 | – | nein | niedrig (T2) | – | offen |
+| OT | (Vorbereitung Q-08) | Ollama-Test: kleines Modell auf meinem Rechner, Antwortzeit und RAM notiert | – | nein | **hoch** (T3) | – | offen |
+| 6a | (Grundlage F-12) | Ressourcen-Grenzen und Gesundheitsprüfungen für Sammler und Datenbank; Bruch: zu kleines Speicherlimit zeigt `OOMKilled` | 8 | nein | mittel | – | offen |
+| 6b | F-12, F-20 | Prometheus läuft; Sammler meldet Erfolg/Fehler und Zeit des letzten Erfolgs; Fehlerzähler steigt nach absichtlichem Fehler | 10 (Prometheus), 14 | nein | mittel (T1) | – | offen |
+| 7 | F-09, F-11, Q-05 | Alarm "Station fehlt" in der Oberfläche, 30 bis 40 min nach dem letzten Wert | 11 | nein | mittel | – | offen |
+| 8a | F-10 | Testsprung +8 °C alarmiert, +3 °C nicht | 11 | nein | niedrig | – | offen |
+| 8b | Q-06 | Testdatensatz (mindestens 10 Sprünge, 10 Lücken); Bericht "erkannt X von Y" und Fehlalarme pro Woche | 11 | nein | mittel | – | offen |
+| 9a | F-21 | Szenarien-Liste mit Ursachen im Git; Szenarien 1 bis 3 als Skripte, auslösbar und rückgängig | 15 | nein | mittel | – | offen |
+| 9b | F-21, (Q-09) | Szenarien 4 und 5; Speicher nur beobachtet | 15 | nein | niedrig | – | offen |
+| 10 | F-22, F-23, Q-07, Q-08, R-07 | Agent und Prüfstand mit Trefferquote; nicht im Plan bis Juni, Entscheidung bei M2 | 16 | nein | **hoch** (T3) | – | offen |
+
+`D` (README englisch, Architekturbild, Demo) ist keine Scheibe von Schritt 7, sondern Abschlussdokumentation, und steht deshalb nur im Backlog.
+
+## Reihenfolge im MVP: Vorschlag und offene Entscheidung
+Ich habe die Reihenfolge des Backlogs übernommen: 1a, 1b, 1c, 1d, 1e, 1f, 1g, 1h. Die beiden riskantesten Scheiben (1a, 1b) stehen vorn.
+
+Einzige Abweichung von "riskant zuerst": 1c (Grafana, mittel) steht vor 1d (Datenbank, hoch). Das Backlog begründet es so: Hinweis und Namensnennung (R-01, R-02) sollen früh und sicher stehen. Ich lasse das so, es sei denn, du entscheidest anders.
+
+## Zwischenstand
+- Gerüst aus Schritt 6 vorhanden: Python-Gerüst, Dockerfile ohne root, `kind-config.yaml`, CI, Secret-Scan.
+- Scheibe 1a ist fertig: Cluster läuft, R-05 belegt, Modul 1 bestanden. Zurückrollen: `kind delete cluster --name bergvision`.
+- Nächste Scheibe: 1b (Sammler läuft einmal als Pod), dazu Modul 2.
