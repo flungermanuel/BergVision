@@ -1,14 +1,73 @@
+import io
 from datetime import UTC, datetime
+from email.message import Message
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
 
-from bergvision.collector import log_line, main
+import pytest
+
+from bergvision import collector
+
+NOW = datetime(2026, 12, 8, 11, 7, 33, tzinfo=UTC)
+SAMPLE = Path(__file__).parent / "daten" / "tawes-historical-obergurgl-schnee-null.json"
 
 
-def test_log_line_contains_utc_timestamp():
-    now = datetime(2026, 12, 10, 13, 10, tzinfo=UTC)
-    assert log_line(now) == "[2026-12-10T13:10:00+00:00] collector run finished (placeholder)"
+@pytest.fixture
+def source(monkeypatch):
+    """Replace the network: record every request and answer with `source.answer`."""
+
+    class Source:
+        def __init__(self):
+            self.calls = []
+            self.answer = SAMPLE.read_bytes()
+
+        def urlopen(self, url, timeout):
+            self.calls.append((url, timeout))
+            if isinstance(self.answer, Exception):
+                raise self.answer
+            return io.BytesIO(self.answer)
+
+    fake = Source()
+    monkeypatch.setattr(collector, "urlopen", fake.urlopen)
+    return fake
 
 
-def test_main_runs_once_and_succeeds(capsys):
-    assert main() == 0
+def test_url_asks_geosphere_for_the_last_60_minutes():
+    url = urlsplit(collector.build_url("11127", NOW))
+    assert url.scheme == "https"
+    assert url.hostname == "dataset.api.hub.geosphere.at"
+    assert url.path == "/v1/station/historical/tawes-v1-10min"
+    assert parse_qs(url.query) == {
+        "parameters": ["TL"],
+        "station_ids": ["11127"],
+        "start": ["2026-12-08T10:00+00:00"],
+        "end": ["2026-12-08T11:00+00:00"],
+    }
+
+
+def test_successful_run_logs_the_values(source, capsys):
+    assert collector.main(NOW) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == 7
+    assert lines[0] == "2026-12-08T10:00+00:00 station=11127 TL=-3.4 °C"
+    assert [timeout for _, timeout in source.calls] == [30]
+
+
+def test_429_fails_the_run_without_a_second_attempt(source, capsys):
+    headers = Message()
+    headers["ratelimit-reset"] = "120"
+    source.answer = HTTPError("url", 429, "Too Many Requests", headers, None)
+    assert collector.main(NOW) == 1
+    assert len(source.calls) == 1
     output = capsys.readouterr().out
-    assert output.count("collector run finished") == 1
+    assert "HTTP 429" in output
+    assert "ratelimit-reset=120" in output
+
+
+@pytest.mark.parametrize("answer", [TimeoutError("timed out"), b"<html>not json</html>"])
+def test_timeout_or_unreadable_answer_fails_the_run(source, capsys, answer):
+    source.answer = answer
+    assert collector.main(NOW) == 1
+    assert len(source.calls) == 1
+    assert "collector run failed" in capsys.readouterr().out
