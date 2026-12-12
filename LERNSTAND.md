@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 0 Container und Docker | erledigt (02.12.2026) | `-v`-Syntax (Quelle:Ziel), Image-Tag exakt tippen (`0.1` nicht `01`), Vorhersage vor dem Ausführen schreiben | Sammler wird als Image mit fester Version (`python:3.12-slim`, nie `latest`) gebaut. Daten gehören nie in den Container, sondern in ein Volume, weil Container beim Löschen alles verlieren. |
 | 1 Was ist Kubernetes | erledigt (12.12.2026) | Node ist ein Rechner, keine Messstation; `Ready` heißt nicht, dass alle Pods bereit sind (`kubectl get pods -A`, Spalte `READY`); `RESTARTS` zählt Neustarts, nicht Pods; Control Plane ist die ganze Steuerebene, den Node wählt der Scheduler | Lokaler kind-Cluster mit genau einem Node. Das spart RAM und reicht, um die Konzepte zu lernen. |
+| 2 Pod | erledigt (12.12.2026) | Ein Image ersetzt keine Pods, das macht ein Controller (Deployment, Modul 3); der Node hat ein eigenes Image-Lager (`kind load`); im Cluster startet kubelet mit containerd die Container, nicht Docker; `Always` führt auch bei Erfolg zu `CrashLoopBackOff` | Der Sammler läuft in 1b als einzelner Pod mit `restartPolicy: Never`, ohne Sonderrechte und ohne API-Ausweis. Er soll einmal laufen und enden. |
 
 
 ## Arbeitsweise (ab 03.12.2026)
@@ -21,7 +22,7 @@
 |---|---|---|
 | 2 Anforderungen und Scope | erledigt (03.12.2026) | MVP: Obergurgl, nur Temperatur, bis Grafana. Stationen für Scheiben 2 und 3: Obergurgl, Umhausen, Neustift/Milders, Seefeld. Nebenbei vorab verstanden (Module noch nicht abgeschlossen): Cluster, Soll gegen Ist, Pod wird neu gestartet, Daten überleben nur im Volume. |
 | 6 Setup | erledigt (11.12.2026) | Gerüst steht (uv, pytest, ruff, Dockerfile ohne root, kind-Datei, CI, Secret-Scan). Befehle in `CLAUDE.md`, Beweise in `docs/ergebnisse/06-setup-checkliste.md`. Vorab verstanden (Module noch nicht abgeschlossen): virtuelle Umgebung, Node = Docker-Container, Image liegt nicht automatisch im Cluster, CI läuft erst nach dem Push. |
-| 7 Implementierung | offen | Scheibe 1a fertig (12.12.2026): Cluster mit einem Node. Geübt: Node-Container stoppen und starten, `coredns`-Pod löschen (Ersatz mit neuem Namen). |
+| 7 Implementierung | offen | Scheibe 1a fertig (12.12.2026): Cluster mit einem Node. Geübt: Node-Container stoppen und starten, `coredns`-Pod löschen (Ersatz mit neuem Namen). Scheibe 1b (12.12.2026): Sammler holt als Pod echte Werte; Bruch-Übung mit falschem Image-Namen (`ImagePullBackOff`). |
 
 ## Stundenlog
 Getrennt nach Bauen und Prozess (Planung, Review, Doku). Zählt für die Abbruchregel im Brief.
@@ -47,9 +48,13 @@ Ein Eintrag pro Commit. Vorhersage wird **vor** dem Lesen des Diffs notiert.
 | 10.12.2026, `e305cde` | kind-Cluster als Datei mit fester Version (6.3) | "6 Zeilen und online; Container in Docker sichtbar; Image wird mit dem Cluster gelöscht." Nur die zweite richtig: 1 Zeile pro Node, erst `NotReady` dann `Ready`; das Image bleibt, es liegt nicht im Cluster | 1 Datei, +9 | Docker darf nur 7,44 GiB; fremde Container liefen mit | Zweimal erstellt und gelöscht, Image danach noch da (von KI ausgeführt) | Übernommen (keine Begründung genannt) |
 | 11.12.2026, `da8c62e` | Secret-Scan, CI, MIT-Lizenz, README (6.4) | gitleaks: "findet es in der Historie, im Ordner nichts, weil gelöscht" (falsch: Historie kennt nur Commits). CI: "fehlschlagender Test blockiert den Push" (falsch: CI läuft danach); "Passwort in altem Commit macht CI rot" (richtig) | 4 Dateien, +85 | `.gitignore` ließ `probe.env` durch (Fehler der KI aus 6.1); ich habe "1 commit" gemeldet, im Log standen 21 | Testschlüssel gefunden; CI grün, "21 commits scanned" (Log von mir angesehen) | Übernommen (keine Begründung genannt) |
 | 11.12.2026, `526d5ba` | Abschluss Schritt 6: Befehle, Checkliste, Brief, E-27, E-28 | entfällt (Doku) | 6 Dateien | KI hat Speicher-Risiko im Brief ergänzt und Backlog-Status nachgeführt; `kind load` nicht erprobt | Brief 1.498 Wörter (von KI ausgeführt) | Übernommen (keine Begründung genannt) |
+| 12.12.2026, `bcbafe3` | GeoSphere-Antwort in Logzeilen umwandeln, `null` als fehlend (1b, Teil 1) | Für die ganze Scheibe: "echte Abfrage für Obergurgl, Werte im Log, noch nicht dauerhaft speichern". Richtig | 3 Dateien, +64 / -1 | Zwei Tests mehr als im Plan; Werte werden noch nicht auf "ist eine Zahl" geprüft (für 1d vorgeschlagen) | 6 Tests, ruff ohne Befund; Test schlug vorher fehl (von KI ausgeführt) | Übernommen (keine Begründung genannt) |
+| 12.12.2026, `d7a556d` | Echter Abruf mit 30 s Zeitlimit, kein zweiter Versuch (1b, Teil 2) | keine eigene notiert | 2 Dateien, +115 / -18 | Platzhalter-Tests ersetzt (angekündigt); 429 nur simuliert; Weiterleitungen würden auch zu anderen Servern gehen | 9 Tests, ruff ohne Befund, ein echter Lauf mit 7 Werten (von KI ausgeführt) | Übernommen (keine Begründung genannt) |
+| 12.12.2026, `6f70255` | Sammler als einzelner Pod ohne Sonderrechte (1b, Teil 3) | Pod nach Lauf: "nicht ready, weil der Sammler abgeschlossen hat". Halb richtig: ohne `restartPolicy: Never` würde er immer neu starten | 1 Datei, +27 | KI hat Labels ergänzt und die Ausweis-Zeile vorgeschlagen | Probelauf, Pod `Completed`, `RESTARTS 0`, Temperaturen im Log, kein Ausweis eingehängt (von KI ausgeführt) | Geändert: mit Ausweis-Zeile (keine Begründung genannt) |
 
 *Einträge zu `2356360`, `1eac781`, `5e4abd6`, `1e9620e` und `33cd7e6` auf meine Bitte von der KI formuliert.*
 *Die fünf Einträge aus Schritt 6 (`452f4d7` bis `526d5ba`) ebenfalls. Die Commits aus den Schritten 3 bis 5 haben noch keinen Eintrag.*
+*Die drei Einträge aus Scheibe 1b ebenfalls auf meine Bitte von der KI formuliert.*
 
 ## Mustertabelle (Auswertung nach je 10 Reviews)
 | Fehlertyp | Wie oft | Wie gefunden | Neue Regel |
