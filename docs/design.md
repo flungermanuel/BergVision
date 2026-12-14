@@ -28,7 +28,7 @@ Geprüft am 08.12.2026 mit 5 Anfragen (Limit danach: 239 von 240/h frei). Antwor
 |---|---|---|
 | S-1 | Pro Lauf **eine** Anfrage an den Endpunkt `historical` für alle konfigurierten Stationen und Parameter, Zeitfenster **die letzten 60 Minuten** (gerundet auf volle 10 min). | F-01, F-05, R-03, R-04 |
 | S-2 | Läufe alle 10 Minuten → 6 Anfragen/h (Limit R-03: ≤ 12). Jedes Fenster überlappt die vorigen; Werte, die bei einem Ausfall < 60 min fehlen, holt der nächste Lauf nach. | Q-02 (geändert, siehe E-23) |
-| S-3 | Duplikate verhindert die Datenbank (Primärschlüssel, Abschnitt 3), der Sammler fügt mit `ON CONFLICT DO NOTHING` ein. Der **erste** gespeicherte Wert bleibt (auch `NULL`). | F-02 |
+| S-3 | Duplikate verhindert die Datenbank (Primärschlüssel, Abschnitt 3), der Sammler fügt mit `ON CONFLICT` ein. Ein gespeicherter Wert wird **nie** überschrieben; nur ein `NULL` darf später gefüllt werden, `fetch_id` zeigt dann auf den füllenden Lauf (E-31). | F-02 |
 | S-4 | Antwort prüfen, bevor gespeichert wird: `timestamps` vorhanden, jede `data`-Liste gleich lang, `unit` vorhanden, Werte Zahl oder `null`. Sonst: Lauf `error`, **nichts** speichern (ein Lauf = eine Transaktion). | B-04, QZ-2 |
 | S-5 | `null` → `NULL` in der Datenbank, nie 0. | F-03 |
 | S-6 | HTTP-Fehler, 429, Zeitüberschreitung (Anfrage 30 s): Lauf `error`, kein zweiter Versuch im selben Lauf. | R-03, B-05 |
@@ -36,7 +36,7 @@ Geprüft am 08.12.2026 mit 5 Anfragen (Limit danach: 239 von 240/h frei). Antwor
 | S-8 | Stationsliste und Parameter kommen aus einer ConfigMap (ab 1e); der Sammler legt neue Stationen in `station` an (Upsert). | F-06 |
 | S-9 | Nur parametrisierte SQL-Abfragen. | B-06 |
 
-**Bekannte Grenze von S-3:** Liefert GeoSphere zuerst `null` und später einen echten Wert, bleibt `NULL` stehen. Ob das vorkommt, ist unbekannt; prüfen, wenn 8b Lücken zählt.
+**Grenze von S-3:** GeoSphere liefert Werte teils nach (belegt für 12.12. 18:10 UTC). Gefüllt wird nur, solange der Zeitpunkt noch im 60-Minuten-Fenster liegt. Korrigiert GeoSphere einen vorhandenen Wert, übernehmen wir das nicht.
 
 ## 3 Datenmodell (PostgreSQL 18)
 Rohwert und Urteil sind getrennt: `measurement` enthält nur, was die Quelle geliefert hat. Urteile stehen in `quality_flag`. `measurement` ist weiterhin **die eine** Tabelle mit Rohwerten (Architektur Abschnitt 7); die anderen drei sind Verwaltung.
@@ -167,4 +167,4 @@ Zuerst einfache Schwellen. Je Fehlertyp eine Regel:
 ## 9 Offen
 - Ort der Alarmregeln A-01, A-02 (Scheibe 7).
 - Wer `quality_flag` schreibt (Scheibe 8a).
-- Ob GeoSphere `null` später durch Werte ersetzt (S-3, prüfen in 8b).
+- Wie spät GeoSphere Werte nachliefert, ob auch nach mehr als 60 Minuten (S-3, prüfen in 8b).

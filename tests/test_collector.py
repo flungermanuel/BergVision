@@ -14,8 +14,8 @@ SAMPLE = Path(__file__).parent / "daten" / "tawes-historical-obergurgl-schnee-nu
 
 
 @pytest.fixture
-def source(monkeypatch):
-    """Replace the network: record every request and answer with `source.answer`."""
+def source(monkeypatch, database):
+    """Replace network and database: record every request, answer with `source.answer`."""
 
     class Source:
         def __init__(self):
