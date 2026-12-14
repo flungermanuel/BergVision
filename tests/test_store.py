@@ -80,3 +80,12 @@ def test_one_bad_value_stores_nothing_but_logs_the_run(monkeypatch, database):
     assert (log["status"], log["http_status"]) == ("error", 200)
     assert "not a number" in log["error"]
     assert database.calls("INSERT INTO measurement") == []
+
+
+def test_station_is_added_before_its_values(monkeypatch, database):
+    monkeypatch.setenv("STATION_NAME", "NAME FROM CONFIG")
+    monkeypatch.setattr(collector, "urlopen", lambda url, timeout: io.BytesIO(SAMPLE.read_bytes()))
+    assert collector.main(NOW) == 0
+    assert database.calls("INSERT INTO station") == [("11127", "NAME FROM CONFIG")]
+    statements = [sql.split()[2] for sql, _ in database.executed if sql.split()[0] == "INSERT"]
+    assert statements.index("station") < statements.index("measurement")

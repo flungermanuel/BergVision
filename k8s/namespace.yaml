@@ -1,0 +1,8 @@
+# Everything of BergVision lives in this namespace (slice 1e, learning module 5).
+# Apply this file first: the other manifests need the namespace to exist.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: plattform
+  labels:
+    app.kubernetes.io/part-of: bergvision

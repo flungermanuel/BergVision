@@ -1,0 +1,13 @@
+# Which station the collector asks for (slice 1e, learning module 5).
+# A change takes effect on the next start of the collector, without a new image.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: collector-config
+  namespace: plattform
+  labels:
+    app.kubernetes.io/name: collector
+    app.kubernetes.io/part-of: bergvision
+data:
+  STATION_ID: "11127" # quotes: every value in a ConfigMap is text
+  STATION_NAME: "OBERGURGL"

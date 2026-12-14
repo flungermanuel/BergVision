@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur von Obergurgl und speichert sie in PostgreSQL. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank hat noch kein Volume: Wird ihr Pod gelöscht, sind die Werte weg.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank hat noch kein Volume: Wird ihr Pod gelöscht, sind die Werte weg.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
@@ -14,26 +14,36 @@ Voraussetzungen: Docker Desktop, [uv](https://docs.astral.sh/uv/), kind, kubectl
 | Tests | `uv run pytest` |
 | Lint | `uv run ruff check .` |
 | Formatieren | `uv run ruff format .` |
-| Image bauen | `docker build -t bergvision-collector:0.3.0 .` |
+| Image bauen | `docker build -t bergvision-collector:0.4.0 .` |
 | Cluster erstellen | `kind create cluster --config cluster/kind-config.yaml` |
-| Image in den Cluster laden | `kind load docker-image bergvision-collector:0.3.0 --name bergvision` |
-| Sammler-Pod anlegen / Log lesen | `kubectl apply -f k8s/collector-pod.yaml` / `kubectl logs collector` |
+| Image in den Cluster laden | `kind load docker-image bergvision-collector:0.4.0 --name bergvision` |
+| Sammler-Pod anlegen / Log lesen | `kubectl apply -f k8s/collector-config.yaml -f k8s/collector-pod.yaml` / `kubectl logs collector -n plattform` |
 | Sammler-Pod entfernen | `kubectl delete -f k8s/collector-pod.yaml` |
 | Cluster löschen | `kind delete cluster --name bergvision` |
 | Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |
+
+## Namespace
+
+Alle Objekte liegen im Namespace `plattform`. Er muss zuerst angelegt werden:
+
+```powershell
+kubectl apply -f k8s/namespace.yaml
+```
+
+Welche Secrets die Plattform braucht, zeigt [k8s/beispiele/secrets-beispiel.yaml](k8s/beispiele/secrets-beispiel.yaml). Diese Datei nicht anwenden: Sie würde echte Passwörter durch `bitte-ersetzen` ersetzen.
 
 ## Datenbank
 
 Läuft vor dem Sammler-Pod. Einmal ein eigenes Passwort als Secret anlegen (es steht nie im Git):
 
 ```powershell
-kubectl create secret generic postgres-zugang --from-literal="password=$(Read-Host -MaskInput 'Neues Datenbank-Passwort')"
+kubectl create secret generic postgres-zugang -n plattform --from-literal="password=$(Read-Host -MaskInput 'Neues Datenbank-Passwort')"
 ```
 
 | Zweck | Befehl |
 |---|---|
 | Starten | `kubectl apply -f k8s/postgres-schema.yaml -f k8s/postgres.yaml` |
-| Werte zählen | `kubectl exec deploy/postgres -- psql -U bergvision -d bergvision -c "SELECT count(*) FROM measurement;"` |
+| Werte zählen | `kubectl exec -n plattform deploy/postgres -- psql -U bergvision -d bergvision -c "SELECT count(*) FROM measurement;"` |
 | Entfernen (Werte gehen verloren) | `kubectl delete -f k8s/postgres.yaml -f k8s/postgres-schema.yaml` |
 
 ## Grafana
@@ -41,13 +51,13 @@ kubectl create secret generic postgres-zugang --from-literal="password=$(Read-Ho
 Vor dem ersten Start einmal ein eigenes Admin-Passwort als Secret anlegen (es steht nie im Git):
 
 ```powershell
-kubectl create secret generic grafana-admin --from-literal="password=$(Read-Host -MaskInput 'Neues Grafana-Passwort')"
+kubectl create secret generic grafana-admin -n plattform --from-literal="password=$(Read-Host -MaskInput 'Neues Grafana-Passwort')"
 ```
 
 | Zweck | Befehl |
 |---|---|
 | Starten | `kubectl apply -f k8s/grafana-startseite.yaml -f k8s/grafana.yaml` |
-| Tunnel öffnen, dann `http://localhost:3000` | `kubectl port-forward deployment/grafana 3000:3000` |
+| Tunnel öffnen, dann `http://localhost:3000` | `kubectl port-forward -n plattform deployment/grafana 3000:3000` |
 | Entfernen | `kubectl delete -f k8s/grafana.yaml -f k8s/grafana-startseite.yaml` |
 
 Der Pod zeigt schon `1/1`, bevor Grafana Verbindungen annimmt. Bricht der Tunnel mit `connection refused` ab, etwa eine halbe Minute warten.

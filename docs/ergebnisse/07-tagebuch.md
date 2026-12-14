@@ -20,3 +20,8 @@ Drei Zeilen pro Scheibe: was, warum, gelernt.
 - **Was:** PostgreSQL 18.7 als Deployment hinter dem Service `postgres`, noch ohne Volume; der Sammler-Pod (0.3.0) speichert seine Werte. Gebrochen: Datenbank-Pod gelöscht; fremder Pod mit dem Label `app: postgres`.
 - **Warum:** Ohne gespeicherte Werte gibt es kein Diagramm; die Anbindung war ein großes Risiko (T5).
 - **Gelernt:** Der Service wählt nur nach dem Label. Ohne Volume sind die Daten mit dem Pod weg, und der Sammler holt nur die letzte Stunde nach.
+
+## 1e: Namespace, ConfigMap, Secret (14.12.2026)
+- **Was:** Alles in den Namespace `plattform` verschoben; die Station kommt aus der ConfigMap `collector-config` (Image 0.4.0); Secret-Vorlage in `k8s/beispiele/`. Gebrochen: unbekannte Station `99999`.
+- **Warum:** Konfiguration gehört nicht ins Image und Passwörter nicht ins Git (R-06).
+- **Gelernt:** Secrets und kurze Service-Namen gelten nur im eigenen Namespace. Ein Pod liest die ConfigMap beim Start, und nur das, was per `apply` im Cluster liegt.

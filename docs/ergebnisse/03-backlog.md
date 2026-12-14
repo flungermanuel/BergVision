@@ -18,8 +18,8 @@ Das Backlog ist die geordnete Liste aller Scheiben. Oben steht, was zuerst gebau
 | 1a | Cluster mit einem Node läuft: `kubectl get nodes` zeigt genau einen Node | R-05 | 1 | **hoch** (T4) | 4 h | W2 | erledigt (12.12.2026) |
 | 1b | Sammler-Image läuft einmal als Pod, holt die Temperatur von Obergurgl und schreibt sie ins Log; `null` wird als "fehlend" erkannt; bei 429 kein zweiter Versuch | F-01 (Abruf), F-03, R-03, R-04 | 2 (Modul 0 als Grundlage) | **hoch** (T2) | 5 h | W3 | erledigt (12.12.2026) |
 | 1c | Grafana läuft als Deployment, per Port-Forward im Browser; Startseite zeigt Hinweis "kein Warndienst" und Namensnennung | R-01, R-02 | 3, 10 (Grafana-Teil) | mittel (T4) | 5 h | W5 | erledigt (12.12.2026) |
-| 1d | Datenbank läuft (noch ohne Volume) hinter einem Service; Sammler-Pod schreibt einen Wert per Service-Name hinein; 3 Werte stimmen mit der API-Antwort | F-02 | 4 | **hoch** (T5) | 5 h | W6 | offen |
-| 1e | Namespace `plattform`; Station als ConfigMap, Datenbank-Passwort als Secret (Beispielwert); keine Zugangsdaten im Git | R-06 | 5 | niedrig | 4 h | W10 | offen |
+| 1d | Datenbank läuft (noch ohne Volume) hinter einem Service; Sammler-Pod schreibt einen Wert per Service-Name hinein; 3 Werte stimmen mit der API-Antwort | F-02 | 4 | **hoch** (T5) | 5 h | W6 | erledigt (14.12.2026) |
+| 1e | Namespace `plattform`; Station als ConfigMap, Datenbank-Passwort als Secret (Beispielwert); keine Zugangsdaten im Git | R-06 | 5 | niedrig | 4 h | W10 | erledigt (14.12.2026) |
 | 1f | Datenbank als StatefulSet mit Volume: Werte zählen, Pod löschen, gleiche Anzahl; dazu RAM mit `docker stats` notieren | Q-03 | 6 | mittel (T1) | 5 h | W11 | offen |
 | 1g | Sammler als CronJob alle 10 Minuten: nach 60 min 6 Abrufe im Log; Quelle 30 min unerreichbar, Lücke statt erfundener Werte, danach wieder Werte | F-01, F-02, Q-02, R-03 | 7 | mittel (T2) | 5 h | W12 | offen |
 | 1h | Grafana liest aus der Datenbank: Temperaturverlauf 24 h Obergurgl, neuester Wert ≤ 30 min alt → **MVP fertig** | F-04, Q-01, R-01, R-02 | 10 (Grafana-Teil) | mittel (T5) | 4 h | W13 | offen |

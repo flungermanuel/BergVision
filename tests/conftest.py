@@ -37,3 +37,10 @@ def database(monkeypatch):
     fake = FakeDatabase()
     monkeypatch.setattr(psycopg, "connect", fake.connect)
     return fake
+
+
+@pytest.fixture(autouse=True)
+def station(monkeypatch):
+    """The station configuration the pod gets from the ConfigMap."""
+    monkeypatch.setenv("STATION_ID", "11127")
+    monkeypatch.setenv("STATION_NAME", "OBERGURGL")
