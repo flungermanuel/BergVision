@@ -19,7 +19,11 @@ spec:
   containers:
     - name: collector
       # Fixed version, never "latest"; loaded into the cluster with "kind load"
-      image: bergvision-collector:0.3.0
+      image: bergvision-collector:0.4.0
+      # STATION_ID and STATION_NAME: every entry becomes an environment variable
+      envFrom:
+        - configMapRef:
+            name: collector-config
       env:
         # Where the database is: the name of the service, never a pod address
         - name: PGHOST

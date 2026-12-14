@@ -1,12 +1,15 @@
 """Collector: fetch the air temperature of one station, log it and store it in PostgreSQL.
 
 It runs once and exits, because the collector will run as a Kubernetes CronJob
-(ADR 0003). The database address and login come from the usual PostgreSQL
-environment variables (PGHOST, PGDATABASE, PGUSER, PGPASSWORD).
+(ADR 0003). The station comes from STATION_ID and STATION_NAME, the database
+address and login from the usual PostgreSQL environment variables (PGHOST,
+PGDATABASE, PGUSER, PGPASSWORD).
 """
 
 import json
 import math
+import os
+import re
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from urllib.error import HTTPError
@@ -17,7 +20,6 @@ import psycopg
 
 # The only data source (R-04)
 BASE_URL = "https://dataset.api.hub.geosphere.at/v1/station/historical/tawes-v1-10min"
-STATION_ID = "11127"  # Obergurgl
 TIMEOUT_SECONDS = 30
 DATABASE_TIMEOUT_SECONDS = 10
 
@@ -28,6 +30,11 @@ INSERT_RUN = """
     VALUES (%(started_at)s, %(finished_at)s, %(window_start)s, %(window_end)s,
             %(status)s, %(http_status)s, %(error)s)
     RETURNING fetch_id
+"""
+# A new station from the configuration is added, a known one stays as it is (S-8)
+INSERT_STATION = """
+    INSERT INTO station (station_id, name) VALUES (%s, %s)
+    ON CONFLICT (station_id) DO NOTHING
 """
 # A stored NULL may be filled later; a stored value is never overwritten (S-3, E-31)
 INSERT_VALUE = """
@@ -103,11 +110,13 @@ def temperature_lines(response: dict, station_id: str) -> list[str]:
     return lines
 
 
-def save_run(run: dict, rows: list[tuple]) -> None:
-    """Write the run and its values in one transaction."""
+def save_run(run: dict, rows: list[tuple], station: tuple[str, str]) -> None:
+    """Write the run, the station (id, name) and its values in one transaction."""
     # Leaving the "with" block commits; an error inside it rolls everything back
     with psycopg.connect(connect_timeout=DATABASE_TIMEOUT_SECONDS) as database:
         fetch_id = database.execute(INSERT_RUN, run).fetchone()[0]
+        if rows:  # a failed run must not create a station, the ID may be a typo
+            database.execute(INSERT_STATION, station)
         stored = 0
         for row in rows:
             stored += database.execute(INSERT_VALUE, (*row, fetch_id)).rowcount
@@ -121,14 +130,24 @@ def main(now: datetime | None = None) -> int:
     Exactly one request per run, also after an error (R-03): the next run tries again.
     """
     now = now or datetime.now(UTC)
+    station_id = os.environ.get("STATION_ID", "")
+    station_name = os.environ.get("STATION_NAME", "")
+    # Checked before the request: the ID ends up in the URL and in the database
+    if not re.fullmatch(r"[0-9]{1,8}", station_id) or not station_name:
+        print(
+            f"[{now.isoformat()}] collector run failed: configuration: "
+            f"STATION_ID={station_id!r} must be digits, STATION_NAME={station_name!r} not empty",
+            flush=True,
+        )
+        return 1
     rows, lines, http_status, reason = [], [], None, None
     try:
-        with urlopen(build_url(STATION_ID, now), timeout=TIMEOUT_SECONDS) as answer:
+        with urlopen(build_url(station_id, now), timeout=TIMEOUT_SECONDS) as answer:
             http_status = 200  # urlopen raises HTTPError for error codes
             # parse_float=Decimal keeps values exactly as delivered (-10.7 stays -10.7)
             response = json.load(answer, parse_float=Decimal)
-        rows = measurement_rows(response, STATION_ID)
-        lines = temperature_lines(response, STATION_ID)
+        rows = measurement_rows(response, station_id)
+        lines = temperature_lines(response, station_id)
     except HTTPError as error:
         http_status = error.code
         reason = f"HTTP {error.code}"
@@ -155,7 +174,8 @@ def main(now: datetime | None = None) -> int:
         "error": reason,
     }
     try:
-        save_run(run, rows)  # every run gets a log row, also a failed one (S-7)
+        # every run gets a log row, also a failed one (S-7)
+        save_run(run, rows, (station_id, station_name))
     except psycopg.Error as error:
         print(f"[{now.isoformat()}] collector run failed: database: {error}", flush=True)
         return 1

@@ -14,10 +14,10 @@ Voraussetzungen: Docker Desktop, [uv](https://docs.astral.sh/uv/), kind, kubectl
 | Tests | `uv run pytest` |
 | Lint | `uv run ruff check .` |
 | Formatieren | `uv run ruff format .` |
-| Image bauen | `docker build -t bergvision-collector:0.3.0 .` |
+| Image bauen | `docker build -t bergvision-collector:0.4.0 .` |
 | Cluster erstellen | `kind create cluster --config cluster/kind-config.yaml` |
-| Image in den Cluster laden | `kind load docker-image bergvision-collector:0.3.0 --name bergvision` |
-| Sammler-Pod anlegen / Log lesen | `kubectl apply -f k8s/collector-pod.yaml` / `kubectl logs collector -n plattform` |
+| Image in den Cluster laden | `kind load docker-image bergvision-collector:0.4.0 --name bergvision` |
+| Sammler-Pod anlegen / Log lesen | `kubectl apply -f k8s/collector-config.yaml -f k8s/collector-pod.yaml` / `kubectl logs collector -n plattform` |
 | Sammler-Pod entfernen | `kubectl delete -f k8s/collector-pod.yaml` |
 | Cluster löschen | `kind delete cluster --name bergvision` |
 | Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |

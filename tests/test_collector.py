@@ -71,3 +71,21 @@ def test_timeout_or_unreadable_answer_fails_the_run(source, capsys, answer):
     assert collector.main(NOW) == 1
     assert len(source.calls) == 1
     assert "collector run failed" in capsys.readouterr().out
+
+
+def test_station_comes_from_the_environment(source, monkeypatch):
+    monkeypatch.setenv("STATION_ID", "99999")
+    collector.main(NOW)
+    [(url, _)] = source.calls
+    assert parse_qs(urlsplit(url).query)["station_ids"] == ["99999"]
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [("STATION_ID", ""), ("STATION_ID", "obergurgl"), ("STATION_NAME", "")],
+)
+def test_wrong_configuration_fails_without_a_request(source, monkeypatch, capsys, name, value):
+    monkeypatch.setenv(name, value)
+    assert collector.main(NOW) == 1
+    assert source.calls == []
+    assert "configuration" in capsys.readouterr().out
