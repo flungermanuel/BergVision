@@ -30,6 +30,8 @@ Alle Objekte liegen im Namespace `plattform`. Er muss zuerst angelegt werden:
 kubectl apply -f k8s/namespace.yaml
 ```
 
+Welche Secrets die Plattform braucht, zeigt [k8s/beispiele/secrets-beispiel.yaml](k8s/beispiele/secrets-beispiel.yaml). Diese Datei nicht anwenden: Sie würde echte Passwörter durch `bitte-ersetzen` ersetzen.
+
 ## Datenbank
 
 Läuft vor dem Sammler-Pod. Einmal ein eigenes Passwort als Secret anlegen (es steht nie im Git):
