@@ -1,4 +1,6 @@
-# Everything stays out of the image except what the Dockerfile needs (src/)
+# Everything stays out of the image except what the Dockerfile needs
 *
 !src/
+!pyproject.toml
+!uv.lock
 **/__pycache__
