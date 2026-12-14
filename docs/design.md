@@ -33,7 +33,7 @@ Geprüft am 08.12.2026 mit 5 Anfragen (Limit danach: 239 von 240/h frei). Antwor
 | S-5 | `null` → `NULL` in der Datenbank, nie 0. | F-03 |
 | S-6 | HTTP-Fehler, 429, Zeitüberschreitung (Anfrage 30 s): Lauf `error`, kein zweiter Versuch im selben Lauf. | R-03, B-05 |
 | S-7 | Jeder Lauf schreibt genau eine Zeile ins Abrufprotokoll (`fetch_log`), auch wenn er scheitert. | Q-02, R-03 |
-| S-8 | Stationsliste und Parameter kommen aus einer ConfigMap (ab 1e); der Sammler legt neue Stationen in `station` an (Upsert). | F-06 |
+| S-8 | Die Station (`STATION_ID`, `STATION_NAME`) kommt als Umgebungsvariable aus der ConfigMap `collector-config` (seit 1e); der Sammler legt eine neue Station in `station` an, eine vorhandene bleibt unverändert (E-33). Die Liste mehrerer Stationen folgt in Scheibe 2, der Parameter `TL` steht noch im Code. | F-06 |
 | S-9 | Nur parametrisierte SQL-Abfragen. | B-06 |
 
 **Grenze von S-3:** GeoSphere liefert Werte teils nach (belegt für 12.12. 18:10 UTC). Gefüllt wird nur, solange der Zeitpunkt noch im 60-Minuten-Fenster liegt. Korrigiert GeoSphere einen vorhandenen Wert, übernehmen wir das nicht.
