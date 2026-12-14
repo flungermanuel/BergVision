@@ -11,6 +11,14 @@ WORKDIR /app
 # Own user without special rights; numeric ID so Kubernetes can check "not root"
 RUN useradd --system --uid 10001 --no-create-home collector
 
+# Install the libraries in exactly the versions from uv.lock, checked by their hashes.
+# uv is only borrowed for this step and does not end up in the image.
+COPY pyproject.toml uv.lock ./
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.13,source=/uv,target=/bin/uv \
+    uv export --frozen --no-dev --no-emit-project --output-file /tmp/requirements.txt \
+    && uv pip install --system --no-cache --require-hashes --requirement /tmp/requirements.txt \
+    && rm /tmp/requirements.txt
+
 # Only the program code (see .dockerignore); owned by root, so the program cannot change itself
 COPY src/ ./src/
 

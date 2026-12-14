@@ -19,7 +19,21 @@ spec:
   containers:
     - name: collector
       # Fixed version, never "latest"; loaded into the cluster with "kind load"
-      image: bergvision-collector:0.2.0
+      image: bergvision-collector:0.3.0
+      env:
+        # Where the database is: the name of the service, never a pod address
+        - name: PGHOST
+          value: postgres
+        - name: PGDATABASE
+          value: bergvision
+        - name: PGUSER
+          value: bergvision
+        # Same secret as the database, created by hand (see postgres.yaml)
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-zugang
+              key: password
       securityContext:
         allowPrivilegeEscalation: false # no way to gain more rights later
         capabilities:

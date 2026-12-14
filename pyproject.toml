@@ -3,7 +3,9 @@ name = "bergvision"
 version = "0.1.0"
 description = "Small Kubernetes platform for Tyrolean weather data (learning project)"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "psycopg[binary]>=3.2",
+]
 
 [dependency-groups]
 dev = [

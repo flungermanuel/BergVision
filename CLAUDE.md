@@ -98,8 +98,9 @@ Im Projektordner, PowerShell. Versionen: uv 0.13.13, Python 3.12, kind 0.33.0, K
 | Tests | `uv run pytest` |
 | Lint | `uv run ruff check .` |
 | Formatieren / nur prüfen | `uv run ruff format .` / `uv run ruff format --check .` |
-| Image bauen | `docker build -t bergvision-collector:0.2.0 .` |
+| Image bauen | `docker build -t bergvision-collector:0.3.0 .` |
 | Cluster erstellen / löschen | `kind create cluster --config cluster/kind-config.yaml` / `kind delete cluster --name bergvision` |
-| Image in den Cluster laden | `kind load docker-image bergvision-collector:0.2.0 --name bergvision` |
+| Image in den Cluster laden | `kind load docker-image bergvision-collector:0.3.0 --name bergvision` |
+| Datenbank anlegen (Secret `postgres-zugang`: siehe README) | `kubectl apply -f k8s/postgres-schema.yaml -f k8s/postgres.yaml` |
 | Sammler-Pod anlegen / Log / entfernen | `kubectl apply -f k8s/collector-pod.yaml` / `kubectl logs collector` / `kubectl delete -f k8s/collector-pod.yaml` |
 | Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |
