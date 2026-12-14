@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: collector
-  namespace: default # own namespace "plattform" follows in slice 1e
+  namespace: plattform
   labels:
     app.kubernetes.io/name: collector
     app.kubernetes.io/part-of: bergvision

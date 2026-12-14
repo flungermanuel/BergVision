@@ -2,12 +2,12 @@
 # Slice 1f turns this into a StatefulSet with a volume.
 #
 # The password is created by hand and never stored in Git:
-#   kubectl create secret generic postgres-zugang --from-literal=password=<own-password>
+#   kubectl create secret generic postgres-zugang -n plattform --from-literal=password=<own-password>
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: postgres
-  namespace: default # own namespace "plattform" follows in slice 1e
+  namespace: plattform
   labels:
     app: postgres
 spec:
@@ -62,7 +62,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: postgres
-  namespace: default
+  namespace: plattform
   labels:
     app: postgres
 spec:
