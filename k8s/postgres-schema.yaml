@@ -1,0 +1,45 @@
+# Tables from docs/design.md section 3. quality_flag follows in slice 8a.
+# The script only runs on an empty database; changing it does not change existing tables.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-schema
+  namespace: default
+  labels:
+    app: postgres
+data:
+  01-schema.sql: |
+    CREATE TABLE station (
+      station_id text PRIMARY KEY CHECK (station_id ~ '^[0-9]{1,8}$'),
+      name       text NOT NULL CHECK (name <> ''),
+      altitude_m numeric
+    );
+
+    -- One row per collector run, also for failed runs
+    CREATE TABLE fetch_log (
+      fetch_id        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+      started_at      timestamptz NOT NULL,
+      finished_at     timestamptz NOT NULL,
+      window_start    timestamptz NOT NULL,
+      window_end      timestamptz NOT NULL,
+      status          text NOT NULL CHECK (status IN ('ok', 'error')),
+      http_status     integer,
+      error           text,
+      values_received integer,
+      values_inserted integer
+    );
+
+    -- Raw values exactly as delivered; NULL means "missing"
+    CREATE TABLE measurement (
+      station_id  text NOT NULL REFERENCES station,
+      parameter   text NOT NULL,
+      measured_at timestamptz NOT NULL,
+      value       numeric,
+      unit        text NOT NULL CHECK (unit <> ''),
+      source      text NOT NULL DEFAULT 'geosphere/tawes-v1-10min',
+      fetch_id    bigint NOT NULL REFERENCES fetch_log,
+      PRIMARY KEY (station_id, parameter, measured_at)
+    );
+
+    -- Fixed for now; the station list comes from a ConfigMap in slice 1e
+    INSERT INTO station (station_id, name, altitude_m) VALUES ('11127', 'OBERGURGL', 1941);

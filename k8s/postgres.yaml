@@ -1,0 +1,74 @@
+# PostgreSQL (slice 1d, ADR 0002). No volume yet: deleting the pod loses all data.
+# Slice 1f turns this into a StatefulSet with a volume.
+#
+# The password is created by hand and never stored in Git:
+#   kubectl create secret generic postgres-zugang --from-literal=password=<own-password>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: default # own namespace "plattform" follows in slice 1e
+  labels:
+    app: postgres
+spec:
+  replicas: 1 # two copies would be two separate databases, not one shared one
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      # PostgreSQL never talks to the Kubernetes API, so it gets no token.
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70 # the "postgres" user inside the alpine image
+        runAsGroup: 70
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: postgres:18.7-alpine3.24
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: bergvision
+            - name: POSTGRES_DB
+              value: bergvision
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-zugang
+                  key: password
+          volumeMounts:
+            # The image runs these scripts once, when it starts with an empty database.
+            - name: schema
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: schema
+          configMap:
+            name: postgres-schema
+---
+# Stable name "postgres" in front of the pod (learning module 4)
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: default
+  labels:
+    app: postgres
+spec:
+  type: ClusterIP # reachable only from inside the cluster
+  selector:
+    app: postgres # sends traffic to every pod with this label
+  ports:
+    - port: 5432
+      targetPort: 5432
