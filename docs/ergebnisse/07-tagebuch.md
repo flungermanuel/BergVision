@@ -15,3 +15,8 @@ Drei Zeilen pro Scheibe: was, warum, gelernt.
 - **Was:** Grafana 13.4.0 als Deployment, Startseite aus einer ConfigMap, Ansehen ohne Login. Gebrochen durch Löschen der ConfigMap; skaliert und zurückgerollt.
 - **Warum:** Die Hinweise "Kein Warndienst" und die Namensnennung sind Pflicht und stehen jetzt früh.
 - **Gelernt:** Ein laufender Pod behält seine Datei, ein neuer startet ohne die ConfigMap nicht. `apply` überschreibt Änderungen von Hand. `1/1` heißt ohne Gesundheitsprüfung nur, dass der Container läuft.
+
+## 1d: Werte in der Datenbank (14.12.2026)
+- **Was:** PostgreSQL 18.7 als Deployment hinter dem Service `postgres`, noch ohne Volume; der Sammler-Pod (0.3.0) speichert seine Werte. Gebrochen: Datenbank-Pod gelöscht; fremder Pod mit dem Label `app: postgres`.
+- **Warum:** Ohne gespeicherte Werte gibt es kein Diagramm; die Anbindung war ein großes Risiko (T5).
+- **Gelernt:** Der Service wählt nur nach dem Label. Ohne Volume sind die Daten mit dem Pod weg, und der Sammler holt nur die letzte Stunde nach.

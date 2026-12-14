@@ -140,7 +140,7 @@ Von Hand gegen die Dateien in `tests/daten/` abgeglichen (kein Code, keine Daten
 |---|---|
 | Jede Spalte von `measurement` hat ein Feld in der Antwort (oder ist fest / aus dem Lauf) | ja (Tabelle Abschnitt 3, Spalte "Herkunft") |
 | Station-ID ist Text aus Ziffern | ja: `"11127"` usw., passt zur Prüfregel |
-| Zeitformat lässt sich als `timestamptz` speichern | `2026-12-08T13:10+00:00` ist ISO 8601 mit Zeitzone; Umwandlung erst in 1d mit PostgreSQL bewiesen |
+| Zeitformat lässt sich als `timestamptz` speichern | `2026-12-08T13:10+00:00` ist ISO 8601 mit Zeitzone; in 1d mit PostgreSQL gespeichert (14.12.2026) |
 | `null` vorhanden und als `NULL` speicherbar | ja: SCHNEE Obergurgl, 7 × `null` |
 | Werte haben höchstens eine Nachkommastelle → `numeric` exakt | in allen 3 Antworten ja |
 | Duplikate bei überlappenden Fenstern | beide Antworten enthalten Obergurgl TL, Fenster überlappen nicht; Doppelung erst in 1g bewiesen |

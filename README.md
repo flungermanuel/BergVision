@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur von Obergurgl und schreibt sie ins Log. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Gespeichert wird noch nichts.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur von Obergurgl und speichert sie in PostgreSQL. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank hat noch kein Volume: Wird ihr Pod gelöscht, sind die Werte weg.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
@@ -21,6 +21,20 @@ Voraussetzungen: Docker Desktop, [uv](https://docs.astral.sh/uv/), kind, kubectl
 | Sammler-Pod entfernen | `kubectl delete -f k8s/collector-pod.yaml` |
 | Cluster löschen | `kind delete cluster --name bergvision` |
 | Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |
+
+## Datenbank
+
+Läuft vor dem Sammler-Pod. Einmal ein eigenes Passwort als Secret anlegen (es steht nie im Git):
+
+```powershell
+kubectl create secret generic postgres-zugang --from-literal="password=$(Read-Host -MaskInput 'Neues Datenbank-Passwort')"
+```
+
+| Zweck | Befehl |
+|---|---|
+| Starten | `kubectl apply -f k8s/postgres-schema.yaml -f k8s/postgres.yaml` |
+| Werte zählen | `kubectl exec deploy/postgres -- psql -U bergvision -d bergvision -c "SELECT count(*) FROM measurement;"` |
+| Entfernen (Werte gehen verloren) | `kubectl delete -f k8s/postgres.yaml -f k8s/postgres-schema.yaml` |
 
 ## Grafana
 
