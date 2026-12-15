@@ -22,3 +22,6 @@ kubeconfig*
 .idea/
 Thumbs.db
 .DS_Store
+
+# Printed copy of docs/architektur.md; the Markdown file is the source
+docs/architektur.pdf
