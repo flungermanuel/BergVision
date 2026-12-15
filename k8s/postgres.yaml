@@ -1,10 +1,12 @@
-# PostgreSQL (slice 1d, ADR 0002). No volume yet: deleting the pod loses all data.
-# Slice 1f turns this into a StatefulSet with a volume.
+# PostgreSQL (slices 1d and 1f, ADR 0002) as a StatefulSet with its own volume.
+# The data lives in the claim "daten-postgres-0", not in the pod: deleting the
+# pod keeps the data, deleting the claim deletes it (storage class "standard",
+# reclaim policy Delete).
 #
 # The password is created by hand and never stored in Git:
 #   kubectl create secret generic postgres-zugang -n plattform --from-literal=password=<own-password>
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: postgres
   namespace: plattform
@@ -12,6 +14,9 @@ metadata:
     app: postgres
 spec:
   replicas: 1 # two copies would be two separate databases, not one shared one
+  # Links the StatefulSet to the Service below. That Service is not "headless",
+  # so the pod gets no DNS name of its own; clients keep using "postgres".
+  serviceName: postgres
   selector:
     matchLabels:
       app: postgres
@@ -44,6 +49,10 @@ spec:
                   name: postgres-zugang
                   key: password
           volumeMounts:
+            # PostgreSQL 18 keeps its data in /var/lib/postgresql/18/docker (PGDATA),
+            # so the claim goes one level above it.
+            - name: daten
+              mountPath: /var/lib/postgresql
             # The image runs these scripts once, when it starts with an empty database.
             - name: schema
               mountPath: /docker-entrypoint-initdb.d
@@ -56,6 +65,17 @@ spec:
         - name: schema
           configMap:
             name: postgres-schema
+  # One claim per pod, created from this template: postgres-0 gets "daten-postgres-0"
+  # and gets the same claim back every time it is replaced.
+  volumeClaimTemplates:
+    - metadata:
+        name: daten
+      spec:
+        accessModes: ["ReadWriteOnce"] # one node at a time
+        storageClassName: standard # kind's local-path provisioner
+        resources:
+          requests:
+            storage: 1Gi # local-path does not enforce this size
 ---
 # Stable name "postgres" in front of the pod (learning module 4)
 apiVersion: v1
