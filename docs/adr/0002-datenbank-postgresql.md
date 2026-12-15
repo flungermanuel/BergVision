@@ -32,6 +32,7 @@ Dazu (von der KI vorgeschlagen):
 - Aufbewahrung (Q-04) als eigener kleiner CronJob mit `DELETE` (Scheibe 5).
 - Datenbank läuft ab Scheibe 1f als StatefulSet mit Volume.
 - Ungemessen: RAM-Bedarf (Schätzung wenige hundert MB), Messung in 1f.
+- Nachtrag 15.12.2026 (Scheibe 1f): gemessen mit `crictl stats` im Node 43 MB für den PostgreSQL-Container (leere Datenbank, 7 Werte), der ganze kind-Node laut `docker stats` 1,93 GiB. Daten liegen im Claim `daten-postgres-0` an `/var/lib/postgresql` (PostgreSQL 18: `PGDATA=/var/lib/postgresql/18/docker`).
 - Ausweg: TimescaleDB lässt sich als Erweiterung nachrüsten, ohne die Datenbank zu wechseln.
 
 ## Quellen

@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank hat noch kein Volume: Wird ihr Pod gelöscht, sind die Werte weg.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
@@ -43,8 +43,9 @@ kubectl create secret generic postgres-zugang -n plattform --from-literal="passw
 | Zweck | Befehl |
 |---|---|
 | Starten | `kubectl apply -f k8s/postgres-schema.yaml -f k8s/postgres.yaml` |
-| Werte zählen | `kubectl exec -n plattform deploy/postgres -- psql -U bergvision -d bergvision -c "SELECT count(*) FROM measurement;"` |
-| Entfernen (Werte gehen verloren) | `kubectl delete -f k8s/postgres.yaml -f k8s/postgres-schema.yaml` |
+| Werte zählen | `kubectl exec -n plattform postgres-0 -- psql -U bergvision -d bergvision -c "SELECT count(*) FROM measurement;"` |
+| Entfernen (Werte bleiben im Claim) | `kubectl delete -f k8s/postgres.yaml -f k8s/postgres-schema.yaml` |
+| Werte endgültig löschen | `kubectl delete pvc daten-postgres-0 -n plattform` |
 
 ## Grafana
 

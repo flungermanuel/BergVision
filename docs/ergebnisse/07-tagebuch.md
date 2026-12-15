@@ -25,3 +25,8 @@ Drei Zeilen pro Scheibe: was, warum, gelernt.
 - **Was:** Alles in den Namespace `plattform` verschoben; die Station kommt aus der ConfigMap `collector-config` (Image 0.4.0); Secret-Vorlage in `k8s/beispiele/`. Gebrochen: unbekannte Station `99999`.
 - **Warum:** Konfiguration gehört nicht ins Image und Passwörter nicht ins Git (R-06).
 - **Gelernt:** Secrets und kurze Service-Namen gelten nur im eigenen Namespace. Ein Pod liest die ConfigMap beim Start, und nur das, was per `apply` im Cluster liegt.
+
+## 1f: Datenbank als StatefulSet mit Volume (15.12.2026)
+- **Was:** PostgreSQL als StatefulSet `postgres` mit Claim `daten-postgres-0` an `/var/lib/postgresql`; Q-03 belegt (7 Werte vor und nach dem Löschen von `postgres-0`). Gebrochen: Claim gelöscht.
+- **Warum:** Ohne Volume waren die Werte mit jedem Pod weg (Q-03); ein Deployment hätte beim Update zwei Datenbanken an denselben Dateien.
+- **Gelernt:** Die Daten gehören zum PV, nicht zum Pod und nicht zum Namen. Pod oder StatefulSet löschen ist harmlos, den Claim löschen nicht: Die Regel `Delete` räumt das PV mit ab.
