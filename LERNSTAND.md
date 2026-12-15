@@ -15,6 +15,9 @@
 | 5 Konfiguration, Secrets, Namespaces | erledigt (14.12.2026) | Ein Secret ist nur Base64-kodiert, es schützen die Leserechte, nicht der Namespace; ein Namespace ist keine Netzwerksperre; Kette Datei → `kubectl apply` → neuer Pod (`apply` erst beim zweiten Nachfragen genannt); Namen müssen nur innerhalb eines Namespaces eindeutig sein | Alles liegt im Namespace `plattform`, die Station kommt aus einer ConfigMap, damit ein Wechsel kein neues Image braucht. Passwörter werden von Hand als Secret angelegt, im Git steht nur eine Vorlage. |
 
 
+## Wiederholung vor Scheibe 1f (beschlossen 14.12.2026)
+Ich kann das Gebaute noch nicht sicher selbst erklären. Vor 1f wiederholen wir die Module 0 bis 5 an meinen eigenen Dateien.
+
 ## Arbeitsweise (ab 03.12.2026)
 - **Hauptziel:** KI-geschriebenen Code reviewen und professionell mit KI arbeiten.
 - **Umfang:** schlank, drei Etappen (`docs/project-brief.md`, Abschnitt 4). Gekürzt wird beim Bauen, nicht beim Review.
@@ -33,8 +36,10 @@ Getrennt nach Bauen und Prozess (Planung, Review, Doku). Zählt für die Abbruch
 | Datum | Stunden | Art | Was |
 |---|---|---|---|
 | 03.12.2026 | ca. 2 | Prozess | Schritt 2: Anforderungen, Scope, Stationsprüfung; Erklärungen Scheiben, Cluster, Volume |
+| 30.11.–06.12.2026 | ca. 5 | gemischt | Rest der Woche neben den 2 h oben (nachgetragen am 14.12., Schätzung 7 h pro Woche) |
+| 07.12.–13.12.2026 | ca. 7 | gemischt | Nachgetragen am 14.12. (Schätzung) |
 
-*Stunden für Modul 0 und Schritte 0 bis 1 wurden nicht erfasst.*
+*Die Wochenwerte sind nachträgliche Schätzungen, ohne Trennung nach Bauen und Prozess. Ab 14.12. noch nichts erfasst.*
 
 ## Review-Protokoll
 Ein Eintrag pro Commit. Vorhersage wird **vor** dem Lesen des Diffs notiert.
