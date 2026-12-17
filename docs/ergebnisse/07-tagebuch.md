@@ -30,3 +30,8 @@ Drei Zeilen pro Scheibe: was, warum, gelernt.
 - **Was:** PostgreSQL als StatefulSet `postgres` mit Claim `daten-postgres-0` an `/var/lib/postgresql`; Q-03 belegt (7 Werte vor und nach dem Löschen von `postgres-0`). Gebrochen: Claim gelöscht.
 - **Warum:** Ohne Volume waren die Werte mit jedem Pod weg (Q-03); ein Deployment hätte beim Update zwei Datenbanken an denselben Dateien.
 - **Gelernt:** Die Daten gehören zum PV, nicht zum Pod und nicht zum Namen. Pod oder StatefulSet löschen ist harmlos, den Claim löschen nicht: Die Regel `Delete` räumt das PV mit ab.
+
+## 1g: Sammler als CronJob (17.12.2026)
+- **Was:** Der Sammler-Pod wurde zum CronJob `collector` (alle 10 min, `backoffLimit: 0`, `activeDeadlineSeconds: 300`, `Forbid`, `startingDeadlineSeconds: 300`). F-01, F-02, R-03 und Q-02 belegt. Gebrochen: GeoSphere per `hostAliases` 30 min unerreichbar; ungeplant dazu eine Stunde Standby.
+- **Warum:** F-01 verlangt einen Lauf alle 10 Minuten; mit den Standardwerten hätte Kubernetes einen fehlgeschlagenen Lauf bis zu 6-mal wiederholt und R-03 verletzt.
+- **Gelernt:** CronJob → Job → Pod. `Forbid` ist erst mit einer Zeitgrenze sicher. Übersprungene Läufe sind leise, und ein Ausfall über 60 min hinterlässt eine Lücke. `kubectl apply` entfernt keine Felder, die per `patch` dazukamen.
