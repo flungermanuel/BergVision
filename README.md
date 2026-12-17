@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als einzelner Pod einmal die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als CronJob alle 10 Minuten die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
@@ -17,8 +17,9 @@ Voraussetzungen: Docker Desktop, [uv](https://docs.astral.sh/uv/), kind, kubectl
 | Image bauen | `docker build -t bergvision-collector:0.4.0 .` |
 | Cluster erstellen | `kind create cluster --config cluster/kind-config.yaml` |
 | Image in den Cluster laden | `kind load docker-image bergvision-collector:0.4.0 --name bergvision` |
-| Sammler-Pod anlegen / Log lesen | `kubectl apply -f k8s/collector-config.yaml -f k8s/collector-pod.yaml` / `kubectl logs collector -n plattform` |
-| Sammler-Pod entfernen | `kubectl delete -f k8s/collector-pod.yaml` |
+| Sammler-CronJob anlegen / Läufe ansehen | `kubectl apply -f k8s/collector-config.yaml -f k8s/collector-cronjob.yaml` / `kubectl get cronjob,jobs,pods -n plattform` |
+| Log des letzten Laufs | `kubectl logs -n plattform -l app.kubernetes.io/name=collector --tail=20` |
+| Sammler-CronJob entfernen | `kubectl delete -f k8s/collector-cronjob.yaml` |
 | Cluster löschen | `kind delete cluster --name bergvision` |
 | Secret-Scan | `docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact` |
 

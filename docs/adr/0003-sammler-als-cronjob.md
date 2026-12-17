@@ -29,6 +29,8 @@ Dazu (von der KI vorgeschlagen):
 ## Folgen
 - **Metriken:** Prometheus holt Metriken ab, ein beendeter Pod liefert nichts mehr. ADR 6 muss das lösen (Sammler schickt Metriken aktiv, oder "letzter Erfolg" wird aus der Datenbank gelesen).
 - Zeitgrenze pro Lauf und Verhalten bei überlappenden Läufen werden in Scheibe 1g festgelegt (Modul 7).
+  **Festgelegt in 1g (17.12.2026):** `activeDeadlineSeconds: 300` (hängender Lauf endet nach 5 min), `concurrencyPolicy: Forbid` (nie zwei Läufe gleichzeitig; erst zusammen mit der Zeitgrenze sicher), `backoffLimit: 0` (Kubernetes wiederholt keinen fehlgeschlagenen Lauf, R-03), `startingDeadlineSeconds: 300` (verpasste Starts, z. B. im Standby, werden übersprungen; das 60-min-Fenster holt Ausfälle unter einer Stunde nach), je 3 Jobs in der History.
+- Ein übersprungener Start erzeugt keinen Fehler und kein Event. Bemerkbar ist er nur an der Zeit seit dem letzten Lauf (Alarm A-03, Scheibe 6b).
 - Beendete Pods bleiben als `Completed` stehen; ihre Logs sind lesbar.
 
 ## Quellen
