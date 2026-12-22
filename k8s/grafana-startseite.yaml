@@ -11,6 +11,8 @@ data:
     {
       "uid": "bergvision",
       "title": "BergVision",
+      "time": { "from": "now-24h", "to": "now" },
+      "refresh": "1m",
       "panels": [
         {
           "id": 1,
@@ -20,6 +22,68 @@ data:
           "options": {
             "mode": "markdown",
             "content": "**Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**\n\nDatenquelle: GeoSphere Austria (data.hub.geosphere.at), Lizenz CC BY 4.0."
+          }
+        },
+        {
+          "id": 2,
+          "type": "timeseries",
+          "title": "Temperatur",
+          "gridPos": { "x": 0, "y": 5, "w": 18, "h": 12 },
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "bergvision-postgres" },
+          "targets": [
+            {
+              "refId": "A",
+              "format": "time_series",
+              "rawQuery": true,
+              "rawSql": "SELECT m.measured_at AS \"time\", s.name AS metric, m.value FROM measurement m JOIN station s USING (station_id) WHERE m.parameter = 'TL' AND $__timeFilter(m.measured_at) ORDER BY m.measured_at"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "celsius",
+              "noValue": "Keine Daten",
+              "custom": { "spanNulls": false, "insertNulls": 900000 }
+            },
+            "overrides": []
+          }
+        },
+        {
+          "id": 3,
+          "type": "stat",
+          "title": "Datenalter",
+          "gridPos": { "x": 18, "y": 5, "w": 6, "h": 12 },
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "bergvision-postgres" },
+          "targets": [
+            {
+              "refId": "A",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT age AS \"Alter\", CASE WHEN age <= 30 THEN 'Daten aktuell' WHEN age > 30 THEN 'Daten veraltet' END AS \"Zustand\" FROM (SELECT extract(epoch FROM now() - max(measured_at)) / 60 AS age FROM measurement WHERE parameter = 'TL' AND value IS NOT NULL) AS newest"
+            }
+          ],
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/.*/", "values": false }
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "m",
+              "decimals": 0,
+              "noValue": "Keine Daten",
+              "color": { "mode": "thresholds" },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  { "color": "green", "value": null },
+                  { "color": "red", "value": 30 }
+                ]
+              },
+              "mappings": [
+                { "type": "value", "options": { "Daten veraltet": { "color": "red", "index": 0 } } }
+              ]
+            },
+            "overrides": []
           }
         }
       ]
