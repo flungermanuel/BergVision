@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als CronJob alle 10 Minuten die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als CronJob alle 10 Minuten die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt auf der Startseite die Pflichthinweise, den Temperaturverlauf der letzten 24 Stunden und das Alter des neuesten Werts; ab 30 Minuten wird es rot. Grafana darf in der Datenbank nur lesen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
@@ -48,6 +48,26 @@ kubectl create secret generic postgres-zugang -n plattform --from-literal="passw
 | Entfernen (Werte bleiben im Claim) | `kubectl delete -f k8s/postgres.yaml -f k8s/postgres-schema.yaml` |
 | Werte endgültig löschen | `kubectl delete pvc daten-postgres-0 -n plattform` |
 
+### Leserolle für Grafana
+
+Grafana liest mit dem eigenen Benutzer `grafana_leser`, der nichts ändern darf. Zuerst das Passwort als Secret anlegen:
+
+```powershell
+kubectl create secret generic grafana-datenbank -n plattform --from-literal="password=$(Read-Host -MaskInput 'Neues Passwort für grafana_leser')"
+```
+
+Nur bei einer Datenbank, die es vor Scheibe 1h schon gab, die Rolle einmal nachtragen (bei einer leeren passiert das von selbst):
+
+```powershell
+kubectl exec -n plattform postgres-0 -- psql -U bergvision -d bergvision -f /docker-entrypoint-initdb.d/02-grafana-leser.sql
+```
+
+Dann dasselbe Passwort in der Datenbank setzen:
+
+```powershell
+kubectl exec -it -n plattform postgres-0 -- psql -U bergvision -d bergvision -c "\password grafana_leser"
+```
+
 ## Grafana
 
 Vor dem ersten Start einmal ein eigenes Admin-Passwort als Secret anlegen (es steht nie im Git):
@@ -58,9 +78,9 @@ kubectl create secret generic grafana-admin -n plattform --from-literal="passwor
 
 | Zweck | Befehl |
 |---|---|
-| Starten | `kubectl apply -f k8s/grafana-startseite.yaml -f k8s/grafana.yaml` |
+| Starten | `kubectl apply -f k8s/grafana-startseite.yaml -f k8s/grafana-datenquelle.yaml -f k8s/grafana.yaml` |
 | Tunnel öffnen, dann `http://localhost:3000` | `kubectl port-forward -n plattform deployment/grafana 3000:3000` |
-| Entfernen | `kubectl delete -f k8s/grafana.yaml -f k8s/grafana-startseite.yaml` |
+| Entfernen | `kubectl delete -f k8s/grafana.yaml -f k8s/grafana-datenquelle.yaml -f k8s/grafana-startseite.yaml` |
 
 Der Pod zeigt schon `1/1`, bevor Grafana Verbindungen annimmt. Bricht der Tunnel mit `connection refused` ab, etwa eine halbe Minute warten.
 

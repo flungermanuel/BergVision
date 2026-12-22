@@ -35,3 +35,8 @@ Drei Zeilen pro Scheibe: was, warum, gelernt.
 - **Was:** Der Sammler-Pod wurde zum CronJob `collector` (alle 10 min, `backoffLimit: 0`, `activeDeadlineSeconds: 300`, `Forbid`, `startingDeadlineSeconds: 300`). F-01, F-02, R-03 und Q-02 belegt. Gebrochen: GeoSphere per `hostAliases` 30 min unerreichbar; ungeplant dazu eine Stunde Standby.
 - **Warum:** F-01 verlangt einen Lauf alle 10 Minuten; mit den Standardwerten hätte Kubernetes einen fehlgeschlagenen Lauf bis zu 6-mal wiederholt und R-03 verletzt.
 - **Gelernt:** CronJob → Job → Pod. `Forbid` ist erst mit einer Zeitgrenze sicher. Übersprungene Läufe sind leise, und ein Ausfall über 60 min hinterlässt eine Lücke. `kubectl apply` entfernt keine Felder, die per `patch` dazukamen.
+
+## 1h: Grafana liest aus der Datenbank (gebaut 22.12.2026, noch nicht fertig)
+- **Was:** Leserolle `grafana_leser`, Datenquelle als Datei, Temperaturkurve der letzten 24 h und Datenalter auf der Startseite. F-04, R-01 und R-02 belegt, Q-01 mit 1 von 3 Stichproben. Gebrochen: Datenbank kurz abgeschaltet; ungeplant antwortete GeoSphere stundenlang nicht.
+- **Warum:** Erst mit der Anzeige geht das MVP von der Quelle bis zum Bildschirm. Nur lesen darf Grafana, weil das Dashboard ohne Login offen ist.
+- **Gelernt:** `Running` heißt nicht, dass die Daten stimmen: Mit falschem Passwort läuft der Pod, nur die Kurve fehlt. Bei einem Ausfall fehlen Zeilen ganz, das muss die Kurve als Lücke zeigen. Eine Behauptung der KI (Plugin nicht im Image) war falsch und fiel erst im Versuch auf.

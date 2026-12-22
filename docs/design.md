@@ -124,7 +124,7 @@ Eine Seite "BergVision". Zeiten gespeichert in UTC, angezeigt in Browser-Zeit.
 | P-6 | Zeitreihe Schneehöhe | Wie viel Schnee liegt? | `SCHNEE` | 3 | F-07 |
 
 **Zustände:**
-- **Keine Daten:** Grafana zeigt "Keine Daten" (eigener Text statt Standard), nie 0. `NULL` wird als **Lücke** gezeichnet (Linien nicht verbinden).
+- **Keine Daten:** Grafana zeigt "Keine Daten" (eigener Text statt Standard), nie 0. `NULL` wird als **Lücke** gezeichnet (Linien nicht verbinden). Fehlen Zeilen ganz (Ausfall), reißt die Linie ab, sobald zwei Werte mehr als 15 min auseinanderliegen (ergänzt 22.12.2026).
 - **Daten veraltet:** P-3 grün bis 30 min, rot darüber, Text "Daten veraltet" (Q-01).
 
 **Text P-1** (ohne Scrollen sichtbar):
