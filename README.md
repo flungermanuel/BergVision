@@ -1,6 +1,6 @@
 # BergVision
 
-Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als CronJob alle 10 Minuten die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt eine Startseite mit den Pflichthinweisen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
+Kleine Kubernetes-Plattform für Tiroler Wetter- und Schneedaten, die anschließend selbst überwacht wird. Ein Lernprojekt, noch im Aufbau: Bisher holt der Sammler als CronJob alle 10 Minuten die Temperatur der Station aus seiner ConfigMap (Obergurgl) und speichert sie in PostgreSQL. Alles läuft im Namespace `plattform`. Grafana läuft als Deployment und zeigt auf der Startseite die Pflichthinweise, den Temperaturverlauf der letzten 24 Stunden und das Alter des neuesten Werts; ab 30 Minuten wird es rot. Grafana darf in der Datenbank nur lesen. Die Datenbank läuft als StatefulSet mit eigenem Volume (Claim `daten-postgres-0`): Ihre Werte überstehen das Löschen des Pods, nicht aber das Löschen des Claims oder des Clusters.
 
 > **Kein Warndienst. Keine Lawinenwarnung. Es gilt der amtliche Lawinenlagebericht.**
 
