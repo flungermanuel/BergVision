@@ -41,9 +41,22 @@ spec:
               value: Viewer
             - name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
               value: /etc/grafana/startseite/startseite.json
+            # Password of the read-only database user, used by grafana-datenquelle.yaml.
+            - name: BERGVISION_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-datenbank
+                  key: password
+            # Use the plugins inside the image. Otherwise Grafana downloads the newest
+            # versions at every start, and the image tag no longer says what runs.
+            - name: GF_PLUGINS_PREINSTALL_DISABLED
+              value: "true"
           volumeMounts:
             - name: startseite
               mountPath: /etc/grafana/startseite
+              readOnly: true
+            - name: datenquelle
+              mountPath: /etc/grafana/provisioning/datasources
               readOnly: true
           securityContext:
             allowPrivilegeEscalation: false
@@ -53,3 +66,6 @@ spec:
         - name: startseite
           configMap:
             name: grafana-startseite
+        - name: datenquelle
+          configMap:
+            name: grafana-datenquelle

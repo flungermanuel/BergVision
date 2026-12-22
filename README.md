@@ -78,9 +78,9 @@ kubectl create secret generic grafana-admin -n plattform --from-literal="passwor
 
 | Zweck | Befehl |
 |---|---|
-| Starten | `kubectl apply -f k8s/grafana-startseite.yaml -f k8s/grafana.yaml` |
+| Starten | `kubectl apply -f k8s/grafana-startseite.yaml -f k8s/grafana-datenquelle.yaml -f k8s/grafana.yaml` |
 | Tunnel öffnen, dann `http://localhost:3000` | `kubectl port-forward -n plattform deployment/grafana 3000:3000` |
-| Entfernen | `kubectl delete -f k8s/grafana.yaml -f k8s/grafana-startseite.yaml` |
+| Entfernen | `kubectl delete -f k8s/grafana.yaml -f k8s/grafana-datenquelle.yaml -f k8s/grafana-startseite.yaml` |
 
 Der Pod zeigt schon `1/1`, bevor Grafana Verbindungen annimmt. Bricht der Tunnel mit `connection refused` ab, etwa eine halbe Minute warten.
 

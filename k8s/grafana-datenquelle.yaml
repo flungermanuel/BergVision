@@ -1,0 +1,27 @@
+# Tells Grafana where the weather data lives (slice 1h). Grafana reads this
+# file once, when it starts.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datenquelle
+  namespace: plattform
+  labels:
+    app: grafana
+data:
+  bergvision.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: BergVision PostgreSQL
+        uid: bergvision-postgres # the panels refer to this fixed ID
+        type: grafana-postgresql-datasource
+        url: postgres:5432 # the Service in front of the database
+        user: grafana_leser # may only read, see postgres-schema.yaml
+        isDefault: true
+        jsonData:
+          database: bergvision
+          sslmode: disable # our database offers no encryption, traffic stays in the cluster
+          postgresVersion: 1500 # highest value in the Grafana docs, the database is version 18
+        secureJsonData:
+          # Filled in by Grafana from its environment. Write $NAME, not ${NAME}:
+          # the second form breaks passwords that contain a "$".
+          password: $BERGVISION_DB_PASSWORD
