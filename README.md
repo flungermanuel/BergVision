@@ -48,6 +48,26 @@ kubectl create secret generic postgres-zugang -n plattform --from-literal="passw
 | Entfernen (Werte bleiben im Claim) | `kubectl delete -f k8s/postgres.yaml -f k8s/postgres-schema.yaml` |
 | Werte endgültig löschen | `kubectl delete pvc daten-postgres-0 -n plattform` |
 
+### Leserolle für Grafana
+
+Grafana liest mit dem eigenen Benutzer `grafana_leser`, der nichts ändern darf. Zuerst das Passwort als Secret anlegen:
+
+```powershell
+kubectl create secret generic grafana-datenbank -n plattform --from-literal="password=$(Read-Host -MaskInput 'Neues Passwort für grafana_leser')"
+```
+
+Nur bei einer Datenbank, die es vor Scheibe 1h schon gab, die Rolle einmal nachtragen (bei einer leeren passiert das von selbst):
+
+```powershell
+kubectl exec -n plattform postgres-0 -- psql -U bergvision -d bergvision -f /docker-entrypoint-initdb.d/02-grafana-leser.sql
+```
+
+Dann dasselbe Passwort in der Datenbank setzen:
+
+```powershell
+kubectl exec -it -n plattform postgres-0 -- psql -U bergvision -d bergvision -c "\password grafana_leser"
+```
+
 ## Grafana
 
 Vor dem ersten Start einmal ein eigenes Admin-Passwort als Secret anlegen (es steht nie im Git):

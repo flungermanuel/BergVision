@@ -43,3 +43,9 @@ data:
 
     -- Fixed for now; the station list comes from a ConfigMap in slice 1e
     INSERT INTO station (station_id, name, altitude_m) VALUES ('11127', 'OBERGURGL', 1941);
+
+  # Read-only user for Grafana (slice 1h). It has no password here and cannot
+  # log in over the network until one is set by hand, see README.md.
+  02-grafana-leser.sql: |
+    CREATE ROLE grafana_leser LOGIN;
+    GRANT SELECT ON station, measurement TO grafana_leser;
