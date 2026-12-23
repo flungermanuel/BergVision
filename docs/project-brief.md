@@ -70,7 +70,7 @@ Arbeitsweise: `CLAUDE.md`. Lernpfad: `LERNPLAN.md`. Fortschritt: `LERNSTAND.md`.
 - **Rechner:** Windows 11 Home, Intel Core Ultra 7 155H (16 Kerne, 22 Threads), 15,4 GB RAM, integrierte Intel-Arc-Grafik (keine eigene Grafikkarte erkannt), 438 GB frei (abgefragt am 03.12.2026).
 - **Vorwissen:** Python sicher, Kubernetes von null. Modul 0 (Container, Docker) ist erledigt.
 - **Betrieb:** lokal und kostenlos (Docker, kind, Ollama). Keine echten Zugangsdaten im Git.
-- **Repository:** GitHub, zunächst privat, später öffentlich.
+- **Repository:** GitHub, öffentlich (E-37).
 - **Sprache:** Code (Bezeichner, Kommentare) englisch; Commits und Lerndoku deutsch; README beim Veröffentlichen englisch.
 - Lernprojekt: Ein einfacher, verstandener Aufbau schlägt einen komplexen, den ich nicht erklären kann.
 
